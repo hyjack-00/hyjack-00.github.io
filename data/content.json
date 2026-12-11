@@ -506,8 +506,8 @@
   },
   "citationStats": {
     "provider": "OpenAlex",
-    "count": 52,
-    "updatedAt": "2026-12-04T01:58:48+00:00",
+    "count": 53,
+    "updatedAt": "2026-12-11T01:33:01+00:00",
     "scope": "listed-publications",
     "method": "sum-per-paper-deduplicated-versions",
     "papers": [
@@ -563,7 +563,7 @@
       },
       {
         "title": "Cloud-OpsBench: A Reproducible Benchmark for Agentic Root Cause Analysis in Cloud Systems",
-        "count": 27,
+        "count": 28,
         "workIds": [
           "W7133348938"
         ],
