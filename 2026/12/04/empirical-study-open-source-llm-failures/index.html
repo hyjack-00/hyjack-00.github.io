@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Empirical analysis of 705 user-reported failures across DeepSeek, Llama, and Qwen ecosystems, providing production reliability blueprints for self-hosted LLMs.">
+    <title>Why Does the LLM Stop Computing: Empirical Study of 705 LLM Failures (TOSEM 2026 Under Review) - Yujie Huang</title>
+    <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+    <link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/solid.min.css">
+    <link rel="stylesheet" href="/fontawesome/brands.min.css">
+    <link rel="preload" href="/data/content.json" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/data/backgrounds.json" as="fetch" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body class="article-page" data-article-page>
+<a href="#article-content" class="skip-link">Skip to article</a>
+<div class="page-background" aria-hidden="true"></div>
+<div class="page-wrapper">
+<div class="content-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <a class="profile-image-frame" href="/" aria-label="Return to homepage">
+                <img src="/assets/avatar.jpg" class="profile-img" alt="Yujie Huang">
+            </a>
+            <h1 class="profile-name">Yujie Huang<br><span lang="zh" style="font-size:1.1rem;font-weight:400">黄宇杰</span></h1>
+            <div class="profile-title">Ph.D. Student</div>
+            <div class="profile-affiliation">CUHK, CSE</div>
+            <div class="profile-links">
+                <a href="mailto:yjhuang@cse.cuhk.edu.hk" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/hyjack-00" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            </div>
+            <div class="sidebar-section" id="education">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-section" id="experience">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-stats"></div>
+            <div class="sidebar-footer"></div>
+        </div>
+    </aside>
+
+    <main class="main-content article-main" id="article-content">
+        <div class="article-layout">
+            <a class="article-back" href="/#blog"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Blog</a>
+            <article class="content-card article-card">
+                <header class="article-heading">
+                    <p class="article-category">Research</p>
+                    <h1 class="article-title-heading">Why Does the LLM Stop Computing: Empirical Study of 705 LLM Failures (TOSEM 2026 Under Review)</h1>
+                    <time class="article-published" datetime="2026-12-04"><i class="fas fa-calendar-days" aria-hidden="true"></i>2026-12-04</time>
+                </header>
+                <div class="article-body"><!-- Generated from the co-located index.md file. -->
+<blockquote>
+<p><strong>Venue / Status</strong>: TOSEM 2026 (Under Review)<br>
+<strong>Authors</strong>: Guangba Yu, Zirui Wang, <strong>Yujie Huang</strong>, Renyi Zhong, Yuedong Zhong, Yilun Wang, Michael R. Lyu<br>
+<strong>Links</strong>: <a href="https://arxiv.org/abs/2601.13655" target="_blank" rel="noopener noreferrer" class="link">arXiv <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a></p>
+</blockquote>
+<hr>
+<h2 id="中文介绍开源大模型部署可靠性全景实证研究">中文介绍：开源大模型部署可靠性全景实证研究</h2>
+<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<p>随着 DeepSeek、Llama、Qwen 等开源大模型成为企业私有化部署的主流选择，工程团队在实际落地中频繁遭遇各类隐蔽故障——从底层 CUDA/环境依赖崩溃、Tokenizer 静默功能缺陷，到微调与推理阶段截然不同的配置陷阱。缺乏系统性的故障画像使得企业反复“踩坑”。</p>
+<h3 id="2-核心发现与工程指导价值Key-Findings--Engineering-Insights">2. 核心发现与工程指导价值（Key Findings &amp; Engineering Insights）</h3>
+<p>我们对 <strong>DeepSeek、Llama、Qwen</strong> 三大主流开源生态中的 <strong>705 个真实用户报告故障</strong>进行了系统性实证分析：</p>
+<ul>
+<li>清晰区分了导致崩溃的<strong>基础设施/环境摩擦（Infrastructure Friction）<strong>与隐蔽的</strong>Tokenizer/配置类功能缺陷</strong>。</li>
+<li>揭示了部署障碍在**微调（Fine-tuning）<strong>与</strong>推理（Inference）**阶段之间的迁移规律。</li>
+<li>公开发布高质量故障数据集，为企业构建自动化自检工具与可靠性护栏提供数据基座。</li>
+</ul>
+<h3 id="3-企业级收益Enterprise-Value">3. 企业级收益（Enterprise Value）</h3>
+<ul>
+<li><strong>降低企业私有化部署试错成本</strong>：为 AI 平台团队提供“避坑清单”与自动化 Preflight Check 设计依据，直接减少开源模型上线时的排障人力消耗。</li>
+</ul>
+<hr>
+<h2 id="English-Overview-Production-Reliability-Insights-Across-DeepSeek-Llama-and-Qwen">English Overview: Production Reliability Insights Across DeepSeek, Llama, and Qwen</h2>
+<h3 id="1-The-Production-Problem">1. The Production Problem</h3>
+<p>Enterprises increasingly self-host open-source LLMs (DeepSeek, Llama, Qwen), yet face recurring deployment failures across infrastructure dependencies, tokenizers, configurations, and runtime environments.</p>
+<h3 id="2-Key-Findings--Released-Dataset">2. Key Findings &amp; Released Dataset</h3>
+<p>Through a systematic empirical study of <strong>705 real user-reported failures</strong> across the DeepSeek, Llama, and Qwen ecosystems, we:</p>
+<ul>
+<li>Distinguish crash-inducing infrastructure friction from subtle tokenizer and configuration functional defects.</li>
+<li>Trace how deployment reliability bottlenecks shift between fine-tuning and inference stages.</li>
+<li>Release a curated dataset supporting automated preflight checks and dependable self-managed LLM deployment.</li>
+</ul>
+<h3 id="3-Enterprise-Value">3. Enterprise Value</h3>
+<ul>
+<li>Provides actionable reliability blueprints for enterprise AI platform teams to harden self-hosted LLM pipelines and cut onboarding/debugging overhead.</li>
+</ul>
+                </div>
+            </article>
+            <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/05/llmprism-blackbox-training-diagnosis/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>LLMPrism: Black-Box Performance Diagnosis for Production LLM Training (DSN 2025 Industry)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/03/cloud-opsbench-star-cloud-rca/"><span>Older</span><strong>Cloud-OpsBench &amp; StaR: Reproducible Benchmarks &amp; Dynamic Causal RCA (KDD 2026 / TOS 2026)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>
+        </div>
+    </main>
+</div>
+</div>
+
+<div class="floating-background-control">
+    <button class="background-open-button background-open-button--floating" type="button" aria-label="Show full background image" aria-expanded="false" aria-controls="backgroundOverlay">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="full-background-overlay" id="backgroundOverlay" aria-hidden="true">
+    <div class="background-meta">
+        <button class="background-close-button" type="button" aria-label="Return to page content">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+        <p class="background-credit" aria-live="polite"></p>
+    </div>
+</div>
+
+<script src="/js/background-manager.js"></script>
+<script src="/js/content-renderer.js"></script>
+</body>
+</html>

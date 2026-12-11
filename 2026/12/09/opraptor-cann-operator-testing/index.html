@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Empirical study of 555 CANN precision bugs + risk-guided agentic testing across CPU/GPU/NPU: 126 issues filed, 91 fix PRs merged upstream, adopted by internal QA teams.">
+    <title>OpRaptor: Risk-Guided Agentic Testing for ML Operators (EuroSys 2027 Under Review) - Yujie Huang</title>
+    <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+    <link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/solid.min.css">
+    <link rel="stylesheet" href="/fontawesome/brands.min.css">
+    <link rel="preload" href="/data/content.json" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/data/backgrounds.json" as="fetch" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body class="article-page" data-article-page>
+<a href="#article-content" class="skip-link">Skip to article</a>
+<div class="page-background" aria-hidden="true"></div>
+<div class="page-wrapper">
+<div class="content-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <a class="profile-image-frame" href="/" aria-label="Return to homepage">
+                <img src="/assets/avatar.jpg" class="profile-img" alt="Yujie Huang">
+            </a>
+            <h1 class="profile-name">Yujie Huang<br><span lang="zh" style="font-size:1.1rem;font-weight:400">黄宇杰</span></h1>
+            <div class="profile-title">Ph.D. Student</div>
+            <div class="profile-affiliation">CUHK, CSE</div>
+            <div class="profile-links">
+                <a href="mailto:yjhuang@cse.cuhk.edu.hk" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/hyjack-00" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            </div>
+            <div class="sidebar-section" id="education">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-section" id="experience">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-stats"></div>
+            <div class="sidebar-footer"></div>
+        </div>
+    </aside>
+
+    <main class="main-content article-main" id="article-content">
+        <div class="article-layout">
+            <a class="article-back" href="/#blog"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Blog</a>
+            <article class="content-card article-card">
+                <header class="article-heading">
+                    <p class="article-category">Research</p>
+                    <h1 class="article-title-heading">OpRaptor: Risk-Guided Agentic Testing for ML Operators (EuroSys 2027 Under Review)</h1>
+                    <time class="article-published" datetime="2026-12-09"><i class="fas fa-calendar-days" aria-hidden="true"></i>2026-12-09</time>
+                </header>
+                <div class="article-body"><!-- Generated from the co-located index.md file. -->
+<blockquote>
+<p><strong>Venue / Status</strong>: EuroSys 2027 (Under Review, First Author) + CANN Open-Source Ecosystem Contributor<br>
+<strong>Authors</strong>: <strong>Yujie Huang</strong>, Guangba Yu, Yuedong Zhong, Michael R. Lyu</p>
+</blockquote>
+<hr>
+<h2 id="中文介绍面向-AI-芯片算子生态的质量保障与社区影响">中文介绍：面向 AI 芯片算子生态的质量保障与社区影响</h2>
+<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<p>在异构 AI 芯片（如昇腾 NPU / GPU）的底层软件栈中，**算子数值精度缺陷（Numerical Precision Defects）**是最隐蔽、破坏力最强的隐患之一：</p>
+<ul>
+<li><strong>静默错误（Silent Data Corruption）</strong>：算子不报错、不崩溃，却在特定 shape、tiling 对齐或低精度/混合精度（FP16/BF16）组合下输出错误数值，导致万卡训练发散或线上推理质量劣化。</li>
+<li><strong>传统测试盲目且低效</strong>：算子参数空间巨大，随机 Fuzzing 很难命中多条件叠加的真实缺陷边界。</li>
+</ul>
+<h3 id="2-核心架构与工程实践Architecture--Engineering-Rigor">2. 核心架构与工程实践（Architecture &amp; Engineering Rigor）</h3>
+<ul>
+<li><strong>实证缺陷模式库</strong>：系统分析了昇腾 CANN 五个开源算子仓中 <strong>555 个已确认的精度故障</strong>，归并提炼出 <strong>6 大类、31 个可复用的触发子类</strong>（其中 33.2% 涉及低精度/混合精度，24.3% 涉及 tiling 对齐，且 <strong>67.7% 由多个触发条件叠加引发</strong>）。</li>
+<li><strong>风险引导的 Agentic 测试（OpRaptor）</strong>：结合<strong>缺陷触发模式库</strong>与<strong>算子源码特征</strong>，由 Planner 按风险动态分配测试预算，形成“输入生成 → 多后端执行（CPU/GPU/NPU）→ 反馈精化”的自动化闭环。</li>
+<li><strong>大规模集群自动化测试平台</strong>：在真实异构集群上跑通“规格解析 → 输入生成 → 多后端差分验证 → 资源调度”全流程流水线。</li>
+</ul>
+<h3 id="3-企业级收益与开源社区影响Enterprise-ROI--Open-Source-Impact">3. 企业级收益与开源社区影响（Enterprise ROI &amp; Open-Source Impact）</h3>
+<ul>
+<li><strong>大规模开源社区贡献</strong>：截止 2026 年 11 月，向昇腾 <strong>CANN 开源社区累计提交 126 个真实精度缺陷 Issue，其中 91 个修复 PR 已被官方合入</strong>。</li>
+<li><strong>企业内部测试团队采纳</strong>：自动化测试流水线已被相关内部测试团队大规模投入使用，持续在上线前拦截此前未知的底层算子精度缺陷，直接降低硬件软件栈交付风险与人工排障成本。</li>
+</ul>
+<hr>
+<h2 id="English-Overview-Production-Reliability--Open-Source-Ecosystem-Impact">English Overview: Production Reliability &amp; Open-Source Ecosystem Impact</h2>
+<h3 id="1-The-Production-Problem">1. The Production Problem</h3>
+<p>In AI accelerator software stacks (NPU/GPU operator libraries), <strong>numerical precision defects</strong> cause silent data corruption—operators do not crash, yet produce subtle numerical errors under specific shapes, tiling alignments, or low/mixed-precision (FP16/BF16) combinations. At scale, a single faulty operator can silently destabilize multi-million-dollar training runs or degrade production inference quality.</p>
+<h3 id="2-Architectural-Innovation--Engineering-Rigor">2. Architectural Innovation &amp; Engineering Rigor</h3>
+<ul>
+<li><strong>Empirical Precision Defect Taxonomy</strong>: Systematically analyzed <strong>555 confirmed precision bugs</strong> across 5 Ascend CANN repositories, distilling <strong>6 major categories and 31 reusable trigger patterns</strong> (33.2% low/mixed precision, 24.3% tiling/alignment, and <strong>67.7% multi-trigger compound conditions</strong>).</li>
+<li><strong>Risk-Guided Agentic Testing (OpRaptor)</strong>: Combines the defect pattern knowledge base with operator source-code analysis. A risk-aware Planner allocates testing budgets dynamically across a closed loop of test generation, multi-backend differential execution (<strong>CPU / GPU / NPU</strong>), and feedback-driven refinement.</li>
+<li><strong>Cluster-Scale Testing Pipeline</strong>: Engineered an end-to-end automated pipeline covering spec parsing, input synthesis, heterogeneous backend execution, and cluster resource scheduling.</li>
+</ul>
+<h3 id="3-Quantified-Business-Impact--Open-Source-Adoption">3. Quantified Business Impact &amp; Open-Source Adoption</h3>
+<ul>
+<li><strong>126 Issues Filed, 91 Fix PRs Merged</strong>: As of Nov 2026, contributed <strong>126 real precision defect reports</strong> to the open-source <strong>CANN</strong> community, with <strong>91 fix PRs merged</strong> upstream.</li>
+<li><strong>Internal Production Adoption</strong>: Adopted at scale by internal QA/testing teams to continuously catch previously unknown operator precision bugs before release, hardening accelerator software reliability.</li>
+</ul>
+                </div>
+            </article>
+            <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/10/simserving-llm-serving-tuning/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>SimServing &amp; msmodeling: Evolution-Resilient LLM Serving Tuning (ASE 2026)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/08/preserve-lmaas-hierarchical-prediction/"><span>Older</span><strong>PreServe: Intelligent Management for LMaaS via Hierarchical Prediction (ICSE 2026 Distinguished Paper)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>
+        </div>
+    </main>
+</div>
+</div>
+
+<div class="floating-background-control">
+    <button class="background-open-button background-open-button--floating" type="button" aria-label="Show full background image" aria-expanded="false" aria-controls="backgroundOverlay">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="full-background-overlay" id="backgroundOverlay" aria-hidden="true">
+    <div class="background-meta">
+        <button class="background-close-button" type="button" aria-label="Return to page content">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+        <p class="background-credit" aria-live="polite"></p>
+    </div>
+</div>
+
+<script src="/js/background-manager.js"></script>
+<script src="/js/content-renderer.js"></script>
+</body>
+</html>

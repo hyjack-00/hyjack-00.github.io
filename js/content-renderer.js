@@ -304,7 +304,7 @@ function renderPublications() {
                 <article class="pub-item">
                     <div class="pub-main">
                         <div class="pub-copy">
-                            <h3 class="pub-title">${pub.title}</h3>
+                            <h3 class="pub-title">${pub.blog ? `<a class="pub-title-link" href="${pub.blog}">${pub.title}</a>` : pub.title}</h3>
                             <p class="pub-authors">${pub.authors.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</p>
                             <div class="pub-venue-line${pub.award ? ' pub-venue-line--award' : ''}"><span class="pub-venue-mobile">${venue}${date}${location}${status}</span>${award}</div>
                             ${abstract}

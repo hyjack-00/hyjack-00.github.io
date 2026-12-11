@@ -149,7 +149,8 @@
       "conferenceSource": "https://conf.researchr.org/home/ase-2026",
       "citationWorkIds": [
         "W7220897122"
-      ]
+      ],
+      "blog": "/2026/12/10/simserving-llm-serving-tuning/"
     },
     {
       "year": 2026,
@@ -169,7 +170,8 @@
       "conferenceSource": "https://dsn2026.github.io/",
       "citationWorkIds": [
         "W7167731768"
-      ]
+      ],
+      "blog": "/2026/12/06/llmguard-multi-agent-fault-diagnosis/"
     },
     {
       "year": 2026,
@@ -189,7 +191,8 @@
       "conferenceSource": "https://kdd2026.kdd.org/",
       "citationWorkIds": [
         "W7196988854"
-      ]
+      ],
+      "blog": "/2026/12/03/cloud-opsbench-star-cloud-rca/"
     },
     {
       "year": 2026,
@@ -216,7 +219,8 @@
       ],
       "citationTitleAliases": [
         "Hierarchical Prediction-based Management for LMaaS Systems"
-      ]
+      ],
+      "blog": "/2026/12/08/preserve-lmaas-hierarchical-prediction/"
     },
     {
       "year": 2025,
@@ -238,7 +242,8 @@
       "citationWorkIds": [
         "W4412130287",
         "W6910894075"
-      ]
+      ],
+      "blog": "/2026/12/05/llmprism-blackbox-training-diagnosis/"
     },
     {
       "year": 2026,
@@ -257,7 +262,8 @@
       "venueFull": "ACM Transactions on Software Engineering and Methodology",
       "citationWorkIds": [
         "W7125259620"
-      ]
+      ],
+      "blog": "/2026/12/04/empirical-study-open-source-llm-failures/"
     },
     {
       "year": 2026,
@@ -275,7 +281,8 @@
       "dateISO": "2026",
       "citationWorkIds": [
         "W7133348938"
-      ]
+      ],
+      "blog": "/2026/12/03/cloud-opsbench-star-cloud-rca/"
     }
   ],
   "travel": {

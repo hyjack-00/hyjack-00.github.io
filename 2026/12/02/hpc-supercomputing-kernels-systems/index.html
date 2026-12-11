@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Multi-architecture systems engineering across NVIDIA GPU, AMD DCU, and Phytium ARMv8: async PP LLM inference, CSR-5 SpMM kernels, and assembly-level GEMM.">
+    <title>HPC &amp; Low-Level Systems: ASC Silver (2/300+), CAS-PRA 1st Prize &amp; ARMv8 BLAS - Yujie Huang</title>
+    <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+    <link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/solid.min.css">
+    <link rel="stylesheet" href="/fontawesome/brands.min.css">
+    <link rel="preload" href="/data/content.json" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/data/backgrounds.json" as="fetch" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body class="article-page" data-article-page>
+<a href="#article-content" class="skip-link">Skip to article</a>
+<div class="page-background" aria-hidden="true"></div>
+<div class="page-wrapper">
+<div class="content-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <a class="profile-image-frame" href="/" aria-label="Return to homepage">
+                <img src="/assets/avatar.jpg" class="profile-img" alt="Yujie Huang">
+            </a>
+            <h1 class="profile-name">Yujie Huang<br><span lang="zh" style="font-size:1.1rem;font-weight:400">黄宇杰</span></h1>
+            <div class="profile-title">Ph.D. Student</div>
+            <div class="profile-affiliation">CUHK, CSE</div>
+            <div class="profile-links">
+                <a href="mailto:yjhuang@cse.cuhk.edu.hk" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/hyjack-00" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            </div>
+            <div class="sidebar-section" id="education">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-section" id="experience">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-stats"></div>
+            <div class="sidebar-footer"></div>
+        </div>
+    </aside>
+
+    <main class="main-content article-main" id="article-content">
+        <div class="article-layout">
+            <a class="article-back" href="/#blog"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Blog</a>
+            <article class="content-card article-card">
+                <header class="article-heading">
+                    <p class="article-category">Tech</p>
+                    <h1 class="article-title-heading">HPC &amp; Low-Level Systems: ASC Silver (2/300+), CAS-PRA 1st Prize &amp; ARMv8 BLAS</h1>
+                    <time class="article-published" datetime="2026-12-02"><i class="fas fa-calendar-days" aria-hidden="true"></i>2026-12-02</time>
+                </header>
+                <div class="article-body"><!-- Generated from the co-located index.md file. -->
+<blockquote>
+<p><strong>Honors</strong>: <strong>ASC 2024 Silver Prize (2/300+)</strong> · <strong>SC 2025 Online 2nd Place</strong> · <strong>CAS-PRA 1st Prize (1/80+ &amp; 1/60+)</strong> · <strong>Phytium ARMv8 BLAS Outstanding (1/17)</strong><br>
+<strong>Team</strong>: SYSU SuperComputing Team (Selective, 5 students/year)</p>
+</blockquote>
+<hr>
+<h2 id="中文介绍从汇编算子到多卡并行的底层系统硬实力">中文介绍：从汇编、算子到多卡并行的底层系统硬实力</h2>
+<h3 id="1-为什么企业-AI-Infra-团队高度看重底层-HPC-经历">1. 为什么企业 AI Infra 团队高度看重底层 HPC 经历？</h3>
+<p>AI Infra 工程师的上限取决于对底层硬件（SM、HBM、Cache、NUMA、NVLink/RDMA）与并行编程的掌控力。超算竞赛与底层计算库研发直接证明了我在<strong>无封装黑盒依赖下，从汇编/算子到分布式多卡调度的全栈极致调优能力</strong>。</p>
+<h3 id="2-核心工程成果Engineering-Achievements">2. 核心工程成果（Engineering Achievements）</h3>
+<ul>
+<li><strong>ASC 世界大学生超算竞赛 — 全球总决赛银奖（2/300+，负责 LLM 推理加速核心赛题）</strong>：
+<ul>
+<li>构建高吞吐 LLM 离线推理系统：实现<strong>异步流水线并行（Async PP）下的细粒度 Microbatch 请求调度与 GPU 显存管理</strong>。</li>
+<li>设计<strong>非对称异构数据并行（Heterogeneous DP）负载均衡方案</strong>，最大化多卡吞吐。</li>
+<li>科学计算深度优化：对油藏模拟软件 OpenCAEPoro 进行访存 Profiling 与动态到静态存储布局重构；对拓扑材料软件 WannierTools 实现中间矩阵复用与 BLAS 求逆开销削减。</li>
+</ul>
+</li>
+<li><strong>中科院“先导杯”并行应用挑战赛 — 中南赛区第一名（双赛题均 1/80+ &amp; 1/60+）</strong>：
+<ul>
+<li>面向 <strong>AMD GPU（DCU）</strong> 架构，深度优化 CNN 中的 Conv-2D 算子，以及 GCN 中的 GEMM、SpMM、Softmax 核心算子。</li>
+<li>受 CSR-5 启发设计架构专属的高性能 <strong>SpMM 稀疏矩阵乘法算法</strong>，结合数据流与 Kernel 级优化大幅加速 GCN 推理。</li>
+</ul>
+</li>
+<li><strong>飞腾 ARMv8 处理器矩阵乘法计算库 — 校级优秀项目（1/17）</strong>：
+<ul>
+<li>面向飞腾 FT2000 系列 ARMv8（Aarch64）多核处理器，在<strong>汇编层（Assembly）手写优化 GEMM 算子</strong>，性能超越现有开源 BLAS 库；并完成 CSeg 稀疏矩阵乘法算法的 ARMv8 移植与优化。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-企业级价值Enterprise-Value">3. 企业级价值（Enterprise Value）</h3>
+<ul>
+<li><strong>跨架构全栈落地能力</strong>：覆盖 <strong>NVIDIA GPU、AMD DCU、Ascend NPU、ARMv8 CPU</strong> 及天河/神威/曙光超算平台，精通 C/C++/Python/CUDA/HIP/MPI/OpenMP，能够快速切入企业自研推理引擎、算子库与异构集群优化一线。</li>
+</ul>
+<hr>
+<h2 id="English-Overview-Full-Stack-Systems-Rigor-from-Assembly-to-Multi-GPU-Parallelism">English Overview: Full-Stack Systems Rigor from Assembly to Multi-GPU Parallelism</h2>
+<h3 id="1-Why-This-Matters-to-Enterprise-AI-Infra-Teams">1. Why This Matters to Enterprise AI Infra Teams</h3>
+<p>Top AI Infra teams look beyond high-level Python APIs for engineers who can profile hardware bottlenecks and optimize down to memory layouts, custom kernels, and multi-GPU scheduling.</p>
+<h3 id="2-Key-Engineering-Deliverables">2. Key Engineering Deliverables</h3>
+<ul>
+<li><strong>ASC 2024 Student Supercomputer Competition — Silver Prize (2/300+)</strong> <em>(+ SC 2025 Online 2nd)</em>:
+<ul>
+<li>Led the <strong>high-throughput LLM inference challenge</strong>: built fine-grained microbatch request scheduling and GPU memory management for <strong>asynchronous pipeline parallelism (PP)</strong>, plus <strong>heterogeneous load balancing for multi-GPU data parallelism (DP)</strong>.</li>
+<li>Optimized HPC workloads: profiling-driven dynamic-to-static memory layout refactoring for <em>OpenCAEPoro</em>; intermediate matrix reuse and BLAS overhead reduction for <em>WannierTools</em>.</li>
+</ul>
+</li>
+<li><strong>CAS-PRA Parallel Application Competition — 1st Prize (1/80+ &amp; 1/60+)</strong>:
+<ul>
+<li>Optimized CNN (<code>Conv-2D</code>) and GCN (<code>GEMM</code>, <code>SpMM</code>, <code>Softmax</code>) compute kernels and data flows on <strong>AMD GPU (DCU)</strong> hardware; designed a CSR-5-inspired <strong>SpMM</strong> kernel for accelerated GCN inference.</li>
+</ul>
+</li>
+<li><strong>Matrix Multiplication Library for Phytium ARMv8 — Outstanding (1/17)</strong>:
+<ul>
+<li>Hand-optimized <strong>assembly-level GEMM</strong> on FT2000 Aarch64 multicore processors outperforming existing BLAS libraries; ported and optimized the CSeg SpGEMM algorithm on ARMv8.</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-Enterprise-Value">3. Enterprise Value</h3>
+<ul>
+<li>Proven <strong>multi-architecture systems mastery</strong> across NVIDIA GPUs, AMD DCUs, Ascend NPUs, and ARMv8 CPUs (<code>C/C++/Python/CUDA/HIP/MPI/OpenMP</code>), ready to ship production kernels and distributed serving runtimes.</li>
+</ul>
+                </div>
+            </article>
+            <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/03/cloud-opsbench-star-cloud-rca/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>Cloud-OpsBench &amp; StaR: Reproducible Benchmarks &amp; Dynamic Causal RCA (KDD 2026 / TOS 2026)</strong></a><a class="article-navigation-link article-navigation-older" href="/2023/10/22/%E6%8A%80%E6%9C%AF%E6%83%B3%E6%B3%95%20-%20%E8%AE%BF%E5%AD%98%E8%AE%A1%E7%AE%97%E6%B5%81%E6%B0%B4and%E6%95%B0%E6%8D%AE%E6%B5%81%E5%88%86%E6%9E%90/"><span>Older</span><strong>技术想法 - 访存计算流水 and 数据流分析<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>
+        </div>
+    </main>
+</div>
+</div>
+
+<div class="floating-background-control">
+    <button class="background-open-button background-open-button--floating" type="button" aria-label="Show full background image" aria-expanded="false" aria-controls="backgroundOverlay">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="full-background-overlay" id="backgroundOverlay" aria-hidden="true">
+    <div class="background-meta">
+        <button class="background-close-button" type="button" aria-label="Return to page content">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+        <p class="background-credit" aria-live="polite"></p>
+    </div>
+</div>
+
+<script src="/js/background-manager.js"></script>
+<script src="/js/content-renderer.js"></script>
+</body>
+</html>

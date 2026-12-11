@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Verifiable SOP Checking Tree &amp; auditable evidence chain for multi-agent fault diagnosis: validated on 10,000+ accelerators, seconds-level TTI, +12.6% accuracy over SOTA.">
+    <title>LLMGuard: Multi-Agent Fault Diagnosis for 10,000+ Accelerator LMaaS (DSN 2026) - Yujie Huang</title>
+    <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+    <link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/solid.min.css">
+    <link rel="stylesheet" href="/fontawesome/brands.min.css">
+    <link rel="preload" href="/data/content.json" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/data/backgrounds.json" as="fetch" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body class="article-page" data-article-page>
+<a href="#article-content" class="skip-link">Skip to article</a>
+<div class="page-background" aria-hidden="true"></div>
+<div class="page-wrapper">
+<div class="content-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <a class="profile-image-frame" href="/" aria-label="Return to homepage">
+                <img src="/assets/avatar.jpg" class="profile-img" alt="Yujie Huang">
+            </a>
+            <h1 class="profile-name">Yujie Huang<br><span lang="zh" style="font-size:1.1rem;font-weight:400">黄宇杰</span></h1>
+            <div class="profile-title">Ph.D. Student</div>
+            <div class="profile-affiliation">CUHK, CSE</div>
+            <div class="profile-links">
+                <a href="mailto:yjhuang@cse.cuhk.edu.hk" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/hyjack-00" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            </div>
+            <div class="sidebar-section" id="education">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-section" id="experience">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-stats"></div>
+            <div class="sidebar-footer"></div>
+        </div>
+    </aside>
+
+    <main class="main-content article-main" id="article-content">
+        <div class="article-layout">
+            <a class="article-back" href="/#blog"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Blog</a>
+            <article class="content-card article-card">
+                <header class="article-heading">
+                    <p class="article-category">Research</p>
+                    <h1 class="article-title-heading">LLMGuard: Multi-Agent Fault Diagnosis for 10,000+ Accelerator LMaaS (DSN 2026)</h1>
+                    <time class="article-published" datetime="2026-12-06"><i class="fas fa-calendar-days" aria-hidden="true"></i>2026-12-06</time>
+                </header>
+                <div class="article-body"><!-- Generated from the co-located index.md file. -->
+<blockquote>
+<p><strong>Venue</strong>: DSN 2026<br>
+<strong>Authors</strong>: Yuedong Zhong, Guangba Yu, <strong>Yujie Huang</strong>, Qunchao Fu, Rui Ren, Cong Feng, Yongqiang Yang, Michael R. Lyu<br>
+<strong>Paper</strong>: <a href="https://www.cse.cuhk.edu.hk/lyu/_media/conference/yzhong_dsn2026_llmguard.pdf" target="_blank" rel="noopener noreferrer" class="link">DSN'26 PDF <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a></p>
+</blockquote>
+<hr>
+<h2 id="中文介绍万卡级集群的可审计多智能体故障诊断">中文介绍：万卡级集群的可审计多智能体故障诊断</h2>
+<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<p>在<strong>万卡级大规模 LLM 训推集群</strong>中，硬件、网络、驱动与框架故障频发，每次停机都意味着巨额算力损失。传统基于通用 LLM Agent 的故障排查存在两大生产障碍：</p>
+<ul>
+<li><strong>自由探索不可控且幻觉严重</strong>：纯探索式 Agent 在海量日志与监控指标中容易走偏，诊断耗时不可预测。</li>
+<li><strong>缺乏可审计的证据链</strong>：SRE 团队无法信任“黑箱结论”，仍需人工二次复核，无法真正缩短 MTTR/TTI。</li>
+</ul>
+<h3 id="2-核心架构与工程实践Architecture--Engineering-Rigor">2. 核心架构与工程实践（Architecture &amp; Engineering Rigor）</h3>
+<p>LLMGuard 将故障根因排查建模为<strong>受控、可验证的树搜索问题</strong>，采用“离线编译 + 在线规划 + 证据审计”的三阶段多智能体工作流：</p>
+<ul>
+<li><strong>离线 · SOP Agent</strong>：将企业非结构化的 SRE 排障手册（TSG）自动编译为带工具调用接口的原子 SOP。</li>
+<li><strong>规划 · Plan Agent</strong>：针对实时告警动态组合相关原子 SOP，合成一棵可验证的<strong>检查树（SOPCT）</strong>。</li>
+<li><strong>在线 · Check Agent</strong>：沿检查树逐步验证候选根因，自动剪枝无证据支持的分支，并输出<strong>可供 SRE 人工核查的完整证据链</strong>。</li>
+</ul>
+<h3 id="3-企业级收益与生产验证Enterprise-ROI--Production-Scale">3. 企业级收益与生产验证（Enterprise ROI &amp; Production Scale）</h3>
+<ul>
+<li><strong>万卡级生产集群实测</strong>：在拥有 <strong>10,000+ 加速器</strong>的真实生产基础设施上完成评估与验证。</li>
+<li><strong>秒级故障定位（TTI）</strong>：将根因识别时间（Time-to-Identify）压缩至<strong>秒级</strong>，大幅减少集群停机导致的算力空转损失。</li>
+<li><strong>诊断准确率大幅领先</strong>：相比 SOTA 方法准确率最高提升 <strong>+12.6%</strong>，且每条诊断结论均附带可审计证据链，真正达到企业 SRE 可信赖标准。</li>
+</ul>
+<hr>
+<h2 id="English-Overview-Auditable-Multi-Agent-Fault-Diagnosis-at-10000-Accelerator-Scale">English Overview: Auditable Multi-Agent Fault Diagnosis at 10,000+ Accelerator Scale</h2>
+<h3 id="1-The-Production-Problem">1. The Production Problem</h3>
+<p>In production LMaaS and training clusters with <strong>10,000+ accelerators</strong>, failures across hardware, interconnects, and software stacks occur daily. Free-form LLM agents suffer from unbounded exploration, hallucinations, and opaque conclusions that on-call SREs cannot trust without manual re-verification.</p>
+<h3 id="2-Architectural-Innovation--Engineering-Rigor">2. Architectural Innovation &amp; Engineering Rigor</h3>
+<p>LLMGuard reframes fault diagnosis as a <strong>deterministic, verifiable search workflow</strong> across three specialized agents:</p>
+<ul>
+<li><strong>Offline SOP Agent</strong>: Compiles unstructured SRE troubleshooting guides (TSGs) into tool-backed atomic SOPs.</li>
+<li><strong>Plan Agent</strong>: Composes relevant SOPs into a verifiable <strong>SOP Checking Tree (SOPCT)</strong>.</li>
+<li><strong>Online Check Agent</strong>: Traverses the tree to test candidate root causes, prunes unsupported branches, and records a <strong>fully auditable evidence chain</strong>.</li>
+</ul>
+<h3 id="3-Quantified-Business-Impact--Production-Scale">3. Quantified Business Impact &amp; Production Scale</h3>
+<ul>
+<li><strong>Validated on 10,000+ Accelerators</strong>: Proven on real large-scale production AI infrastructure.</li>
+<li><strong>Seconds-Level TTI &amp; +12.6% Accuracy</strong>: Reduces Time-to-Identify to seconds while improving root-cause accuracy by up to <strong>+12.6% over SOTA</strong>, directly cutting cluster downtime and SRE toil.</li>
+</ul>
+                </div>
+            </article>
+            <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/07/tiered-continuous-testing-llm-engines/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>Continuous Testing for LLM Inference Engines with Tiered Validation (MLSys 2027 Under Review)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/05/llmprism-blackbox-training-diagnosis/"><span>Older</span><strong>LLMPrism: Black-Box Performance Diagnosis for Production LLM Training (DSN 2025 Industry)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>
+        </div>
+    </main>
+</div>
+</div>
+
+<div class="floating-background-control">
+    <button class="background-open-button background-open-button--floating" type="button" aria-label="Show full background image" aria-expanded="false" aria-controls="backgroundOverlay">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="full-background-overlay" id="backgroundOverlay" aria-hidden="true">
+    <div class="background-meta">
+        <button class="background-close-button" type="button" aria-label="Return to page content">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+        <p class="background-credit" aria-live="polite"></p>
+    </div>
+</div>
+
+<script src="/js/background-manager.js"></script>
+<script src="/js/content-renderer.js"></script>
+</body>
+</html>

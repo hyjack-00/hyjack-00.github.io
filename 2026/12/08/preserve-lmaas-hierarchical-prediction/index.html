@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Two-tier workload &amp; request-demand prediction for proactive scaling and routing: -49.38% GPU resource consumption, -41.3% TTFT tail latency, +0.23% overhead.">
+    <title>PreServe: Intelligent Management for LMaaS via Hierarchical Prediction (ICSE 2026 Distinguished Paper) - Yujie Huang</title>
+    <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+    <link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/solid.min.css">
+    <link rel="stylesheet" href="/fontawesome/brands.min.css">
+    <link rel="preload" href="/data/content.json" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/data/backgrounds.json" as="fetch" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body class="article-page" data-article-page>
+<a href="#article-content" class="skip-link">Skip to article</a>
+<div class="page-background" aria-hidden="true"></div>
+<div class="page-wrapper">
+<div class="content-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <a class="profile-image-frame" href="/" aria-label="Return to homepage">
+                <img src="/assets/avatar.jpg" class="profile-img" alt="Yujie Huang">
+            </a>
+            <h1 class="profile-name">Yujie Huang<br><span lang="zh" style="font-size:1.1rem;font-weight:400">黄宇杰</span></h1>
+            <div class="profile-title">Ph.D. Student</div>
+            <div class="profile-affiliation">CUHK, CSE</div>
+            <div class="profile-links">
+                <a href="mailto:yjhuang@cse.cuhk.edu.hk" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/hyjack-00" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            </div>
+            <div class="sidebar-section" id="education">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-section" id="experience">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-stats"></div>
+            <div class="sidebar-footer"></div>
+        </div>
+    </aside>
+
+    <main class="main-content article-main" id="article-content">
+        <div class="article-layout">
+            <a class="article-back" href="/#blog"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Blog</a>
+            <article class="content-card article-card">
+                <header class="article-heading">
+                    <p class="article-category">Research</p>
+                    <h1 class="article-title-heading">PreServe: Intelligent Management for LMaaS via Hierarchical Prediction (ICSE 2026 Distinguished Paper)</h1>
+                    <time class="article-published" datetime="2026-12-08"><i class="fas fa-calendar-days" aria-hidden="true"></i>2026-12-08</time>
+                </header>
+                <div class="article-body"><!-- Generated from the co-located index.md file. -->
+<blockquote>
+<p><strong>Venue / Award</strong>: ICSE 2026 — <strong>ACM SIGSOFT Distinguished Paper Award</strong> (Second Author)<br>
+<strong>Authors</strong>: Zhihan Jiang, <strong>Yujie Huang</strong>, Guangba Yu, Junjie Huang, Jiazhen Gu, Michael R. Lyu<br>
+<strong>Links</strong>: <a href="https://www.zhihan-jiang.com/files/ICSE26/PreServe.pdf" target="_blank" rel="noopener noreferrer" class="link">ICSE'26 PDF <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a> · <a href="https://arxiv.org/abs/2504.03702" target="_blank" rel="noopener noreferrer" class="link">arXiv <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a> · <a href="https://github.com/OpsPAI/PreServe" target="_blank" rel="noopener noreferrer" class="link">Code (<code>OpsPAI/PreServe</code>) <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a></p>
+</blockquote>
+<hr>
+<h2 id="中文介绍LMaaS-平台弹性扩缩容与降本增效">中文介绍：LMaaS 平台弹性扩缩容与降本增效</h2>
+<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<p>在大型语言模型即服务（LMaaS）生产平台中，流量兼具<strong>日周期波动与突发峰值</strong>，且单请求的 Prompt/Response 长度差异极大（KV Cache 显存占用动态增长）：</p>
+<ul>
+<li><strong>被动扩缩容永远慢半拍</strong>：等 GPU 负载飙升再扩容，冷启动期间必然出现严重的尾延迟（TTFT）违约；为了保 SLO 而常驻冗余算力又造成巨额 GPU 闲置浪费。</li>
+<li><strong>传统负载均衡只看“当前状态”</strong>：忽略正在生成中的请求未来还会持续占用显存与算力，导致路由决策很快引发局部实例过载。</li>
+</ul>
+<h3 id="2-核心架构与工程权衡Architecture--Engineering-Rigor">2. 核心架构与工程权衡（Architecture &amp; Engineering Rigor）</h3>
+<p>PreServe 将服务管理从“被动响应”升级为<strong>基于分层预测的主动决策</strong>：</p>
+<ul>
+<li><strong>服务级粗粒度预测</strong>：基于 Token Density 的在线学习模型，预测中长期周期性工作负载趋势。</li>
+<li><strong>请求级细粒度预测</strong>：逐请求估计未来显存与计算资源需求，精准推演每个推理实例在“下一时刻”的真实负载。</li>
+<li><strong>两级主动调度闭环</strong>：同时结合“当前负载 + 预测未来负载”，驱动多实例<strong>主动弹性扩缩容（Proactive Scaling）<strong>与</strong>未来负载感知路由（Load-Aware Routing）</strong>。</li>
+</ul>
+<h3 id="3-企业级收益与业务价值Enterprise-ROI--Impact">3. 企业级收益与业务价值（Enterprise ROI &amp; Impact）</h3>
+<ul>
+<li><strong>极致降本</strong>：在真实生产数据集评估中，<strong>GPU 资源消耗降低 49.38%</strong>，直接转化为近一半的推理算力成本节省。</li>
+<li><strong>SLO 体验跃升</strong>：<strong>TTFT 尾延迟降低 41.3%</strong>，显著提升高并发突发流量下的用户体验稳定性。</li>
+<li><strong>超低系统开销</strong>：预测与调度决策仅引入 <strong>0.23%</strong> 的额外开销，完全满足生产级高并发低延迟要求；代码已在 <code>OpsPAI/PreServe</code> 开源。</li>
+</ul>
+<hr>
+<h2 id="English-Overview-Cost-Efficient-Elastic-Serving-for-Production-LMaaS">English Overview: Cost-Efficient Elastic Serving for Production LMaaS</h2>
+<h3 id="1-The-Production-Problem">1. The Production Problem</h3>
+<p>Production Language-Model-as-a-Service (LMaaS) platforms face diurnal traffic patterns punctuated by sudden bursts, alongside extreme variance in prompt/response lengths. Reactive autoscaling consistently lags behind spikes—violating TTFT SLOs during cold starts or forcing expensive GPU over-provisioning—while myopic load balancers ignore the growing KV-cache footprint of in-flight requests.</p>
+<h3 id="2-Architectural-Innovation--Engineering-Rigor">2. Architectural Innovation &amp; Engineering Rigor</h3>
+<p>PreServe introduces a <strong>two-tier hierarchical prediction framework</strong> to power proactive cluster management:</p>
+<ul>
+<li><strong>Service-Level Workload Forecasting</strong>: Online learning over token density to anticipate coarse-grained, longer-horizon traffic trends.</li>
+<li><strong>Request-Level Demand Estimation</strong>: Predicts per-request memory and compute trajectories to forecast future per-instance load.</li>
+<li><strong>Proactive Two-Level Control</strong>: Combines present and predicted load to drive both <strong>proactive autoscaling</strong> and <strong>load-aware request routing</strong>.</li>
+</ul>
+<h3 id="3-Quantified-Business-Impact">3. Quantified Business Impact</h3>
+<ul>
+<li><strong>-49.38% GPU Resource Consumption</strong>: Nearly halves serving compute costs on production traces.</li>
+<li><strong>-41.3% TTFT Tail Latency</strong>: Dramatically improves P99 responsiveness under bursty workloads.</li>
+<li><strong>+0.23% Negligible Overhead &amp; Open-Source</strong>: Production-ready lightweight control plane, open-sourced at <a href="https://github.com/OpsPAI/PreServe" target="_blank" rel="noopener noreferrer" class="link"><code>OpsPAI/PreServe</code> <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a> and honored with the <strong>ICSE 2026 ACM SIGSOFT Distinguished Paper Award</strong>.</li>
+</ul>
+                </div>
+            </article>
+            <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/09/opraptor-cann-operator-testing/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>OpRaptor: Risk-Guided Agentic Testing for ML Operators (EuroSys 2027 Under Review)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/07/tiered-continuous-testing-llm-engines/"><span>Older</span><strong>Continuous Testing for LLM Inference Engines with Tiered Validation (MLSys 2027 Under Review)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>
+        </div>
+    </main>
+</div>
+</div>
+
+<div class="floating-background-control">
+    <button class="background-open-button background-open-button--floating" type="button" aria-label="Show full background image" aria-expanded="false" aria-controls="backgroundOverlay">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="full-background-overlay" id="backgroundOverlay" aria-hidden="true">
+    <div class="background-meta">
+        <button class="background-close-button" type="button" aria-label="Return to page content">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+        <p class="background-credit" aria-live="polite"></p>
+    </div>
+</div>
+
+<script src="/js/background-manager.js"></script>
+<script src="/js/content-renderer.js"></script>
+</body>
+</html>

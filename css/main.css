@@ -1641,3 +1641,13 @@ body.is-background-view .floating-background-control {
 @media (max-width: 575.98px) {
     .pub-award-icon { display: none; }
 }
+
+.pub-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+.pub-title-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+

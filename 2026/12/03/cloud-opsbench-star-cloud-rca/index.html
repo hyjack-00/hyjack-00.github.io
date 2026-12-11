@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="754-case interactive Kubernetes RCA benchmark with diagnostic evidence graphs (27 citations) + memory-enhanced dynamic-graph causal discovery.">
+    <title>Cloud-OpsBench &amp; StaR: Reproducible Benchmarks &amp; Dynamic Causal RCA (KDD 2026 / TOS 2026) - Yujie Huang</title>
+    <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+    <link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/solid.min.css">
+    <link rel="stylesheet" href="/fontawesome/brands.min.css">
+    <link rel="preload" href="/data/content.json" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/data/backgrounds.json" as="fetch" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body class="article-page" data-article-page>
+<a href="#article-content" class="skip-link">Skip to article</a>
+<div class="page-background" aria-hidden="true"></div>
+<div class="page-wrapper">
+<div class="content-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <a class="profile-image-frame" href="/" aria-label="Return to homepage">
+                <img src="/assets/avatar.jpg" class="profile-img" alt="Yujie Huang">
+            </a>
+            <h1 class="profile-name">Yujie Huang<br><span lang="zh" style="font-size:1.1rem;font-weight:400">黄宇杰</span></h1>
+            <div class="profile-title">Ph.D. Student</div>
+            <div class="profile-affiliation">CUHK, CSE</div>
+            <div class="profile-links">
+                <a href="mailto:yjhuang@cse.cuhk.edu.hk" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/hyjack-00" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            </div>
+            <div class="sidebar-section" id="education">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-section" id="experience">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-stats"></div>
+            <div class="sidebar-footer"></div>
+        </div>
+    </aside>
+
+    <main class="main-content article-main" id="article-content">
+        <div class="article-layout">
+            <a class="article-back" href="/#blog"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Blog</a>
+            <article class="content-card article-card">
+                <header class="article-heading">
+                    <p class="article-category">Research</p>
+                    <h1 class="article-title-heading">Cloud-OpsBench &amp; StaR: Reproducible Benchmarks &amp; Dynamic Causal RCA (KDD 2026 / TOS 2026)</h1>
+                    <time class="article-published" datetime="2026-12-03"><i class="fas fa-calendar-days" aria-hidden="true"></i>2026-12-03</time>
+                </header>
+                <div class="article-body"><!-- Generated from the co-located index.md file. -->
+<blockquote>
+<p><strong>Venues</strong>: Cloud-OpsBench — TOS/TOSEM 2026 (Under Review, <strong>27 Citations</strong>); StaR — <strong>KDD 2026</strong><br>
+<strong>Links</strong>: <a href="https://arxiv.org/abs/2603.00468" target="_blank" rel="noopener noreferrer" class="link">Cloud-OpsBench arXiv <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a> · <a href="https://zenodo.org/records/20473197" target="_blank" rel="noopener noreferrer" class="link">StaR Code (Zenodo) <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a></p>
+</blockquote>
+<hr>
+<h2 id="中文介绍面向云原生与-AIOps-的可复现评测基座与动态因果根因定位">中文介绍：面向云原生与 AIOps 的可复现评测基座与动态因果根因定位</h2>
+<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<p>企业在引入 AIOps / LLM Agent 进行云原生（Kubernetes + 微服务）故障根因分析（RCA）时面临两大核心挑战：</p>
+<ul>
+<li><strong>评测失真与“蒙对答案”风险</strong>：现有评测集难以复现真实云环境交互，且只看最终答案是否正确，无法判断 Agent 是否基于充分的诊断证据链做出决策。</li>
+<li><strong>动态依赖演化</strong>：云系统拓扑与服务依赖随流量和扩缩容实时变化，传统静态因果图在真实多变量时序监控数据上极易失效。</li>
+</ul>
+<h3 id="2-核心架构与方法Architecture--Methodology">2. 核心架构与方法（Architecture &amp; Methodology）</h3>
+<ul>
+<li><strong>Cloud-OpsBench（可复现交互式评测基准）</strong>：基于可重放的故障状态快照构建，覆盖应用服务层与 Kubernetes 平台层，包含 <strong>754 个经运行验证的真实案例与 57 类故障</strong>；创新引入<strong>诊断证据图（Diagnostic Evidence Graph）</strong>，严格区分“答案正确”与“调查证据充分”。</li>
+<li><strong>StaR（KDD'26 · 动态图根因定位）</strong>：结合时序记忆模块、消息传递与神经格兰杰因果（Neural Granger Causality），在依赖关系动态演化的多变量时序系统中精准追踪状态演化并定位根因。</li>
+</ul>
+<h3 id="3-企业级收益与学术社区影响Enterprise-Value--Impact">3. 企业级收益与学术/社区影响（Enterprise Value &amp; Impact）</h3>
+<ul>
+<li><strong>高影响力社区基准</strong>：Cloud-OpsBench 在预印本阶段即获得 <strong>27 次引用</strong>，成为评测 11+ 主流大模型 AIOps 诊断可靠性的重要行业标尺。</li>
+<li><strong>助力企业 AIOps 选型与上线验收</strong>：通过“结果 + 证据过程”双重评估，帮助企业安全评估诊断 Agent 的真实生产可用性。</li>
+</ul>
+<hr>
+<h2 id="English-Overview-Production-Grade-Evaluation--Dynamic-Causal-RCA-for-Cloud-AIOps">English Overview: Production-Grade Evaluation &amp; Dynamic Causal RCA for Cloud AIOps</h2>
+<h3 id="1-The-Production-Problem">1. The Production Problem</h3>
+<p>Adopting LLM agents and AIOps for cloud/Kubernetes root cause analysis (RCA) is hindered by two gaps: (1) lack of reproducible interactive benchmarks that verify <em>diagnostic rigor</em> rather than lucky guesses, and (2) time-varying service dependencies that break static causal models.</p>
+<h3 id="2-Key-Contributions">2. Key Contributions</h3>
+<ul>
+<li><strong>Cloud-OpsBench</strong>: An interactive, reproducible cloud RCA benchmark built from incident snapshots spanning application services and Kubernetes (<strong>754 runtime-verified cases, 57 fault types</strong>). Introduces <strong>diagnostic evidence graphs</strong> to separate lucky final answers from evidence-backed investigations across 11 evaluated LLMs.</li>
+<li><strong>StaR (KDD 2026)</strong>: Combines temporal memory, message passing, and neural Granger causality to localize root causes in multivariate time-series systems with dynamically evolving dependencies.</li>
+</ul>
+<h3 id="3-Enterprise--Community-Impact">3. Enterprise &amp; Community Impact</h3>
+<ul>
+<li>Already cited <strong>27 times</strong>, Cloud-OpsBench gives platform engineering teams a rigorous standard to vet AIOps agents before granting production troubleshooting access.</li>
+</ul>
+                </div>
+            </article>
+            <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/04/empirical-study-open-source-llm-failures/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>Why Does the LLM Stop Computing: Empirical Study of 705 LLM Failures (TOSEM 2026 Under Review)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/02/hpc-supercomputing-kernels-systems/"><span>Older</span><strong>HPC &amp; Low-Level Systems: ASC Silver (2/300+), CAS-PRA 1st Prize &amp; ARMv8 BLAS<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>
+        </div>
+    </main>
+</div>
+</div>
+
+<div class="floating-background-control">
+    <button class="background-open-button background-open-button--floating" type="button" aria-label="Show full background image" aria-expanded="false" aria-controls="backgroundOverlay">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="full-background-overlay" id="backgroundOverlay" aria-hidden="true">
+    <div class="background-meta">
+        <button class="background-close-button" type="button" aria-label="Return to page content">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+        <p class="background-credit" aria-live="polite"></p>
+    </div>
+</div>
+
+<script src="/js/background-manager.js"></script>
+<script src="/js/content-renderer.js"></script>
+</body>
+</html>

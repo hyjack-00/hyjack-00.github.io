@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Bottom-up four-tier automated CI/CD validation (static reasoning, unit, integration, E2E) with failure-feedback loop for monolithic LLM inference engines.">
+    <title>Continuous Testing for LLM Inference Engines with Tiered Validation (MLSys 2027 Under Review) - Yujie Huang</title>
+    <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+    <link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/solid.min.css">
+    <link rel="stylesheet" href="/fontawesome/brands.min.css">
+    <link rel="preload" href="/data/content.json" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/data/backgrounds.json" as="fetch" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body class="article-page" data-article-page>
+<a href="#article-content" class="skip-link">Skip to article</a>
+<div class="page-background" aria-hidden="true"></div>
+<div class="page-wrapper">
+<div class="content-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <a class="profile-image-frame" href="/" aria-label="Return to homepage">
+                <img src="/assets/avatar.jpg" class="profile-img" alt="Yujie Huang">
+            </a>
+            <h1 class="profile-name">Yujie Huang<br><span lang="zh" style="font-size:1.1rem;font-weight:400">黄宇杰</span></h1>
+            <div class="profile-title">Ph.D. Student</div>
+            <div class="profile-affiliation">CUHK, CSE</div>
+            <div class="profile-links">
+                <a href="mailto:yjhuang@cse.cuhk.edu.hk" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/hyjack-00" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            </div>
+            <div class="sidebar-section" id="education">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-section" id="experience">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-stats"></div>
+            <div class="sidebar-footer"></div>
+        </div>
+    </aside>
+
+    <main class="main-content article-main" id="article-content">
+        <div class="article-layout">
+            <a class="article-back" href="/#blog"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Blog</a>
+            <article class="content-card article-card">
+                <header class="article-heading">
+                    <p class="article-category">Research</p>
+                    <h1 class="article-title-heading">Continuous Testing for LLM Inference Engines with Tiered Validation (MLSys 2027 Under Review)</h1>
+                    <time class="article-published" datetime="2026-12-07"><i class="fas fa-calendar-days" aria-hidden="true"></i>2026-12-07</time>
+                </header>
+                <div class="article-body"><!-- Generated from the co-located index.md file. -->
+<blockquote>
+<p><strong>Venue / Status</strong>: MLSys 2027 (Under Review)<br>
+<strong>Authors</strong>: Yuedong Zhong, Guangba Yu, <strong>Yujie Huang</strong>, Michael R. Lyu</p>
+</blockquote>
+<hr>
+<h2 id="中文介绍面向单体-LLM-推理引擎的分层持续测试">中文介绍：面向单体 LLM 推理引擎的分层持续测试</h2>
+<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<p>现代 LLM 推理引擎（如 vLLM、SGLang 等）是高度耦合的庞大单体系统，涵盖模型加载、调度器、Continuous Batching、KV Cache、并行通信与底层算子。企业在 CI/CD 持续集成中面临：</p>
+<ul>
+<li><strong>端到端测试定位难、成本高</strong>：一旦 E2E 测试失败，很难快速定位究竟是调度逻辑、显存管理还是分布式配置出错，且每次全量 E2E 耗费大量 GPU 时间。</li>
+<li><strong>高频迭代回归风险大</strong>：每周数十个 PR 合入，缺乏分层防线极易将隐蔽 Bug 带入线上推理集群。</li>
+</ul>
+<h3 id="2-核心架构与工程实践Architecture--Engineering-Rigor">2. 核心架构与工程实践（Architecture &amp; Engineering Rigor）</h3>
+<p>基于“引擎模块 × 观测结果”的故障分布分析，我们将推理引擎的自动化持续测试拆解为<strong>自底向上的四层验证防线</strong>：</p>
+<ol>
+<li><strong>静态分析与源码推理（Source Reasoning）</strong>：Agent 阅读源码做局部推理验证，快速缩小可疑路径。</li>
+<li><strong>单元测试（Unit Testing）</strong>：针对单个核心模块（如 Scheduler、KV Cache Manager）自动生成高覆盖率单测，精准暴露局部故障条件。</li>
+<li><strong>集成测试（Integration Testing）</strong>：覆盖跨组件交互与复杂配置组合，捕捉端到端配置级故障。</li>
+<li><strong>端到端验证与闭环反馈（E2E &amp; Feedback Loop）</strong>：将失败样本回流作为下一轮测试用例生成的先验，持续强化回归防护网。</li>
+</ol>
+<h3 id="3-企业级收益Enterprise-Value">3. 企业级收益（Enterprise Value）</h3>
+<ul>
+<li><strong>左移缺陷发现（Shift-Left Quality）</strong>：在低成本的静态与单元阶段拦截大部分缺陷，大幅减少昂贵的 GPU 端到端回归测试开销。</li>
+<li><strong>加速故障定位与发版效率</strong>：精准映射故障到具体引擎模块，缩短研发团队的 Debug 周期与 CI 反馈时间。</li>
+</ul>
+<hr>
+<h2 id="English-Overview-Shift-Left-CICD-Reliability-for-LLM-Inference-Engines">English Overview: Shift-Left CI/CD Reliability for LLM Inference Engines</h2>
+<h3 id="1-The-Production-Problem">1. The Production Problem</h3>
+<p>Modern LLM inference engines are complex, tightly coupled monoliths spanning schedulers, continuous batching, KV-cache managers, and distributed kernels. Relying solely on heavy end-to-end (E2E) tests in CI/CD is both GPU-expensive and poor at fault localization when regressions occur under rapid weekly releases.</p>
+<h3 id="2-Architectural-Innovation--Engineering-Rigor">2. Architectural Innovation &amp; Engineering Rigor</h3>
+<p>Guided by empirical failure distributions across engine modules, we architect a <strong>bottom-up, four-tier automated continuous testing pipeline</strong>:</p>
+<ul>
+<li><strong>Static Analysis &amp; Source Reasoning</strong>: Agents inspect source code to narrow suspicious execution paths without burning GPU cycles.</li>
+<li><strong>Module-Level Unit Testing</strong>: Automatically synthesizes targeted unit tests to expose isolated bugs in schedulers and memory managers.</li>
+<li><strong>Integration &amp; End-to-End Validation</strong>: Validates cross-component interactions and complex serving configurations.</li>
+<li><strong>Failure-Feedback Loop</strong>: Feeds discovered failures back as priors for subsequent test generation, continuously hardening the engine.</li>
+</ul>
+<h3 id="3-Enterprise-Value">3. Enterprise Value</h3>
+<ul>
+<li><strong>Lower CI GPU Cost &amp; Faster Triage</strong>: Shifts defect detection left to lightweight tiers while providing module-level fault localization for rapid engineering iteration.</li>
+</ul>
+                </div>
+            </article>
+            <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/08/preserve-lmaas-hierarchical-prediction/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>PreServe: Intelligent Management for LMaaS via Hierarchical Prediction (ICSE 2026 Distinguished Paper)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/06/llmguard-multi-agent-fault-diagnosis/"><span>Older</span><strong>LLMGuard: Multi-Agent Fault Diagnosis for 10,000+ Accelerator LMaaS (DSN 2026)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>
+        </div>
+    </main>
+</div>
+</div>
+
+<div class="floating-background-control">
+    <button class="background-open-button background-open-button--floating" type="button" aria-label="Show full background image" aria-expanded="false" aria-controls="backgroundOverlay">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="full-background-overlay" id="backgroundOverlay" aria-hidden="true">
+    <div class="background-meta">
+        <button class="background-close-button" type="button" aria-label="Return to page content">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+        <p class="background-credit" aria-live="polite"></p>
+    </div>
+</div>
+
+<script src="/js/background-manager.js"></script>
+<script src="/js/content-renderer.js"></script>
+</body>
+</html>

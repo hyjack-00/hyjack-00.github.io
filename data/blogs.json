@@ -1,6 +1,69 @@
 {
   "posts": [
     {
+      "date": "2026-12-10",
+      "title": "SimServing & msmodeling: Evolution-Resilient LLM Serving Tuning (ASE 2026)",
+      "excerpt": "Hybrid native-execution simulation for LLM serving config tuning: 21.18x faster search, +10.2% throughput, error 13.8%->4.9%, integrated into Ascend MindStudio-Modeling (vLLM/MindIE/AISBench).",
+      "category": "Research",
+      "url": "/2026/12/10/simserving-llm-serving-tuning/"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "OpRaptor: Risk-Guided Agentic Testing for ML Operators (EuroSys 2027 Under Review)",
+      "excerpt": "Empirical study of 555 CANN precision bugs + risk-guided agentic testing across CPU/GPU/NPU: 126 issues filed, 91 fix PRs merged upstream, adopted by internal QA teams.",
+      "category": "Research",
+      "url": "/2026/12/09/opraptor-cann-operator-testing/"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "PreServe: Intelligent Management for LMaaS via Hierarchical Prediction (ICSE 2026 Distinguished Paper)",
+      "excerpt": "Two-tier workload & request-demand prediction for proactive scaling and routing: -49.38% GPU resource consumption, -41.3% TTFT tail latency, +0.23% overhead.",
+      "category": "Research",
+      "url": "/2026/12/08/preserve-lmaas-hierarchical-prediction/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Continuous Testing for LLM Inference Engines with Tiered Validation (MLSys 2027 Under Review)",
+      "excerpt": "Bottom-up four-tier automated CI/CD validation (static reasoning, unit, integration, E2E) with failure-feedback loop for monolithic LLM inference engines.",
+      "category": "Research",
+      "url": "/2026/12/07/tiered-continuous-testing-llm-engines/"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "LLMGuard: Multi-Agent Fault Diagnosis for 10,000+ Accelerator LMaaS (DSN 2026)",
+      "excerpt": "Verifiable SOP Checking Tree & auditable evidence chain for multi-agent fault diagnosis: validated on 10,000+ accelerators, seconds-level TTI, +12.6% accuracy over SOTA.",
+      "category": "Research",
+      "url": "/2026/12/06/llmguard-multi-agent-fault-diagnosis/"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "LLMPrism: Black-Box Performance Diagnosis for Production LLM Training (DSN 2025 Industry)",
+      "excerpt": "Zero-intrusion network-flow performance diagnosis for multi-tenant LLM training platforms with <0.3% timeline reconstruction error in production.",
+      "category": "Research",
+      "url": "/2026/12/05/llmprism-blackbox-training-diagnosis/"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Why Does the LLM Stop Computing: Empirical Study of 705 LLM Failures (TOSEM 2026 Under Review)",
+      "excerpt": "Empirical analysis of 705 user-reported failures across DeepSeek, Llama, and Qwen ecosystems, providing production reliability blueprints for self-hosted LLMs.",
+      "category": "Research",
+      "url": "/2026/12/04/empirical-study-open-source-llm-failures/"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Cloud-OpsBench & StaR: Reproducible Benchmarks & Dynamic Causal RCA (KDD 2026 / TOS 2026)",
+      "excerpt": "754-case interactive Kubernetes RCA benchmark with diagnostic evidence graphs (27 citations) + memory-enhanced dynamic-graph causal discovery.",
+      "category": "Research",
+      "url": "/2026/12/03/cloud-opsbench-star-cloud-rca/"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "HPC & Low-Level Systems: ASC Silver (2/300+), CAS-PRA 1st Prize & ARMv8 BLAS",
+      "excerpt": "Multi-architecture systems engineering across NVIDIA GPU, AMD DCU, and Phytium ARMv8: async PP LLM inference, CSR-5 SpMM kernels, and assembly-level GEMM.",
+      "category": "Tech",
+      "url": "/2026/12/02/hpc-supercomputing-kernels-systems/"
+    },
+    {
       "date": "2023-10-22",
       "title": "技术想法 - 访存计算流水 and 数据流分析",
       "excerpt": "听了 HPC 应用组会的两个讲座，正好最近在复盘 CPC，有一些想法。访存计算流水通过一边计算、一边 RDMA 通信，让每一片计算结果直接进入下一阶段。",

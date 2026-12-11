@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hybrid native-execution simulation for LLM serving config tuning: 21.18x faster search, +10.2% throughput, error 13.8%-&gt;4.9%, integrated into Ascend MindStudio-Modeling (vLLM/MindIE/AISBench).">
+    <title>SimServing &amp; msmodeling: Evolution-Resilient LLM Serving Tuning (ASE 2026) - Yujie Huang</title>
+    <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+    <link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/solid.min.css">
+    <link rel="stylesheet" href="/fontawesome/brands.min.css">
+    <link rel="preload" href="/data/content.json" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/data/backgrounds.json" as="fetch" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body class="article-page" data-article-page>
+<a href="#article-content" class="skip-link">Skip to article</a>
+<div class="page-background" aria-hidden="true"></div>
+<div class="page-wrapper">
+<div class="content-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <a class="profile-image-frame" href="/" aria-label="Return to homepage">
+                <img src="/assets/avatar.jpg" class="profile-img" alt="Yujie Huang">
+            </a>
+            <h1 class="profile-name">Yujie Huang<br><span lang="zh" style="font-size:1.1rem;font-weight:400">黄宇杰</span></h1>
+            <div class="profile-title">Ph.D. Student</div>
+            <div class="profile-affiliation">CUHK, CSE</div>
+            <div class="profile-links">
+                <a href="mailto:yjhuang@cse.cuhk.edu.hk" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/hyjack-00" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            </div>
+            <div class="sidebar-section" id="education">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-section" id="experience">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-stats"></div>
+            <div class="sidebar-footer"></div>
+        </div>
+    </aside>
+
+    <main class="main-content article-main" id="article-content">
+        <div class="article-layout">
+            <a class="article-back" href="/#blog"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Blog</a>
+            <article class="content-card article-card">
+                <header class="article-heading">
+                    <p class="article-category">Research</p>
+                    <h1 class="article-title-heading">SimServing &amp; msmodeling: Evolution-Resilient LLM Serving Tuning (ASE 2026)</h1>
+                    <time class="article-published" datetime="2026-12-10"><i class="fas fa-calendar-days" aria-hidden="true"></i>2026-12-10</time>
+                </header>
+                <div class="article-body"><!-- Generated from the co-located index.md file. -->
+<blockquote>
+<p><strong>Venue / Status</strong>: ASE 2026 (First Author) + Open-Source Contributor to Ascend <code>MindStudio-Modeling</code> (<code>msmodeling</code>)<br>
+<strong>Authors</strong>: <strong>Yujie Huang</strong>, Jiazhen Gu, Zhihan Jiang, Michael R. Lyu<br>
+<strong>Paper</strong>: <a href="https://www.zhihan-jiang.com/files/ASE26/SimServing.pdf" target="_blank" rel="noopener noreferrer" class="link">ASE'26 PDF <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a></p>
+</blockquote>
+<hr>
+<h2 id="中文介绍面向企业的降本增效与开源落地">中文介绍：面向企业的降本增效与开源落地</h2>
+<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<p>在大规模 LLM 推理服务部署中（如 vLLM、MindIE 等引擎），吞吐量与尾延迟（TTFT/TPOT）高度依赖并行策略、Batching 大小、KV Cache 显存比例等数十个配置参数。企业在生产上线前通常面临两大难题：</p>
+<ul>
+<li><strong>真实集群压测极慢且昂贵</strong>：每次配置评估都需要占用多卡 GPU/NPU 跑完整推理负载，搜索空间大、算力成本高昂。</li>
+<li><strong>传统离散事件模拟器快速失真</strong>：vLLM 等开源引擎迭代极快，重写调度与显存管理逻辑的模拟器很快与上游语义脱节，维护成本极高。</li>
+</ul>
+<h3 id="2-核心架构与工程权衡Architecture--Engineering-Rigor">2. 核心架构与工程权衡（Architecture &amp; Engineering Rigor）</h3>
+<p>基于关键洞察——<strong>推理框架的 CPU 侧管理代码（调度、Batching、KV Cache 管理）仅占不到 10% 的执行时间，却决定了系统核心语义</strong>——我们提出了**“框架层原生执行 + 算子层精准拦截”**的混合模拟边界：</p>
+<ul>
+<li><strong>原生执行（Zero Drift）</strong>：直接在 CPU 侧运行真实推理框架的调度与显存管理代码，天然跟随上游框架演进，彻底消除语义漂移。</li>
+<li><strong>可插拔延迟估计器（Pluggable Estimator）</strong>：仅拦截高开销的 GPU/NPU 算子计算，替换为轻量级延迟预测模型。</li>
+<li><strong>自动化配置搜索</strong>：结合可并行的粒子群优化（PSO）与代理模型，在无卡或极低算力开销下高效搜索最优部署配置。</li>
+</ul>
+<h3 id="3-企业级收益与开源社区影响Enterprise-ROI--Open-Source-Impact">3. 企业级收益与开源社区影响（Enterprise ROI &amp; Open-Source Impact）</h3>
+<ul>
+<li><strong>算力成本与调优效率</strong>：模拟调优加速最高达 <strong>21.18×</strong>，大幅削减上线前的 GPU/NPU 压测算力消耗。</li>
+<li><strong>预测保真度与吞吐收益</strong>：吞吐量预测误差从 <strong>13.8% 降至 4.9%</strong>；自动搜索出的配置带来最高 <strong>+10.2%</strong> 的真实吞吐量提升。</li>
+<li><strong>开源社区长期落地（<code>msmodeling</code>）</strong>：作为昇腾 GitCode 社区 <code>MindStudio-Modeling</code> 仓库贡献者，我将 SimServing 模拟器与调优闭环接入真实推理生态（<strong>vLLM / MindIE / AISBench</strong>），并将搜索策略从论文中的 PSO 持续演进至 <strong>TPE（树状结构 Parzen 估计器）</strong> 以及 <strong>Agent 驱动的自动化调优</strong>。</li>
+</ul>
+<hr>
+<h2 id="English-Overview-Enterprise-Value--Open-Source-Impact">English Overview: Enterprise Value &amp; Open-Source Impact</h2>
+<h3 id="1-The-Production-Problem">1. The Production Problem</h3>
+<p>Deploying LLM serving engines (e.g., vLLM, MindIE) at scale requires tuning dozens of coupled configuration knobs (parallelism, batching, KV-cache allocation) to balance throughput against strict TTFT/TPOT SLOs. Production teams face two costly bottlenecks:</p>
+<ul>
+<li><strong>Expensive GPU Benchmarking</strong>: Exhaustive online profiling burns thousands of scarce GPU/NPU-hours.</li>
+<li><strong>Simulator Maintenance Drift</strong>: Standalone simulators that re-implement scheduling and KV-cache logic quickly diverge as upstream serving engines evolve weekly.</li>
+</ul>
+<h3 id="2-Architectural-Innovation--Engineering-Rigor">2. Architectural Innovation &amp; Engineering Rigor</h3>
+<p>Guided by the observation that <strong>serving control-plane code accounts for &lt;10% of execution time while defining exact scheduling and memory semantics</strong>, SimServing establishes a <strong>hybrid simulation boundary</strong>:</p>
+<ul>
+<li><strong>Native Control-Plane Execution</strong>: Runs the unmodified upstream serving framework's scheduler and KV-cache manager on CPU, guaranteeing zero semantic drift across engine upgrades.</li>
+<li><strong>Pluggable Operator Latency Estimator</strong>: Intercepts only heavy GPU/NPU compute kernels and substitutes fast, accurate latency estimates.</li>
+<li><strong>Parallel Automated Tuning</strong>: Integrates Particle Swarm Optimization (PSO) with surrogate modeling to rapidly explore high-dimensional serving configurations.</li>
+</ul>
+<h3 id="3-Quantified-Business-Impact--Open-Source-Adoption">3. Quantified Business Impact &amp; Open-Source Adoption</h3>
+<ul>
+<li><strong>21.18× Faster Configuration Search</strong>: Eliminates costly trial-and-error GPU benchmarking before production rollouts.</li>
+<li><strong>3× Higher Fidelity &amp; +10.2% Throughput</strong>: Cuts throughput prediction error from <strong>13.8% to 4.9%</strong> and discovers production configurations achieving up to <strong>+10.2% higher throughput</strong>.</li>
+<li><strong>Real-World Open-Source Ecosystem (<code>MindStudio-Modeling</code>)</strong>: Active contributor to Ascend's <code>MindStudio-Modeling</code> (<code>msmodeling</code>) repository—integrating the closed-loop tuning pipeline with <strong>vLLM, MindIE, and AISBench</strong>, and evolving the optimizer from <strong>PSO → TPE → Agent-driven tuning</strong>.</li>
+</ul>
+                </div>
+            </article>
+            <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-older" href="/2026/12/09/opraptor-cann-operator-testing/"><span>Older</span><strong>OpRaptor: Risk-Guided Agentic Testing for ML Operators (EuroSys 2027 Under Review)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>
+        </div>
+    </main>
+</div>
+</div>
+
+<div class="floating-background-control">
+    <button class="background-open-button background-open-button--floating" type="button" aria-label="Show full background image" aria-expanded="false" aria-controls="backgroundOverlay">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="full-background-overlay" id="backgroundOverlay" aria-hidden="true">
+    <div class="background-meta">
+        <button class="background-close-button" type="button" aria-label="Return to page content">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+        <p class="background-credit" aria-live="polite"></p>
+    </div>
+</div>
+
+<script src="/js/background-manager.js"></script>
+<script src="/js/content-renderer.js"></script>
+</body>
+</html>
