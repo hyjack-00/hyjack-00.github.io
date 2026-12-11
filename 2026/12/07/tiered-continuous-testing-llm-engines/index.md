@@ -10,9 +10,9 @@ excerpt: "Bottom-up four-tier automated CI/CD validation (static reasoning, unit
 
 ---
 
-## 中文介绍：面向单体 LLM 推理引擎的分层持续测试
+## 中文介绍：单体 LLM 推理引擎的分层持续测试
 
-### 1. 企业痛点（Business & Infra Pain Point）
+### 1. 场景痛点（Production Scenario & Bottleneck）
 现代 LLM 推理引擎（如 vLLM、SGLang 等）是高度耦合的庞大单体系统，涵盖模型加载、调度器、Continuous Batching、KV Cache、并行通信与底层算子。企业在 CI/CD 持续集成中面临：
 - **端到端测试定位难、成本高**：一旦 E2E 测试失败，很难快速定位究竟是调度逻辑、显存管理还是分布式配置出错，且每次全量 E2E 耗费大量 GPU 时间。
 - **高频迭代回归风险大**：每周数十个 PR 合入，缺乏分层防线极易将隐蔽 Bug 带入线上推理集群。
@@ -24,7 +24,7 @@ excerpt: "Bottom-up four-tier automated CI/CD validation (static reasoning, unit
 3. **集成测试（Integration Testing）**：覆盖跨组件交互与复杂配置组合，捕捉端到端配置级故障。
 4. **端到端验证与闭环反馈（E2E & Feedback Loop）**：将失败样本回流作为下一轮测试用例生成的先验，持续强化回归防护网。
 
-### 3. 企业级收益（Enterprise Value）
+### 3. 实际效果与工程价值（Practical Impact）
 - **左移缺陷发现（Shift-Left Quality）**：在低成本的静态与单元阶段拦截大部分缺陷，大幅减少昂贵的 GPU 端到端回归测试开销。
 - **加速故障定位与发版效率**：精准映射故障到具体引擎模块，缩短研发团队的 Debug 周期与 CI 反馈时间。
 

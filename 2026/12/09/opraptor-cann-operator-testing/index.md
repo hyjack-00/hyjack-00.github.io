@@ -10,9 +10,9 @@ excerpt: "Empirical study of 555 CANN precision bugs + risk-guided agentic testi
 
 ---
 
-## 中文介绍：面向 AI 芯片算子生态的质量保障与社区影响
+## 中文介绍：AI 芯片算子精度测试与 CANN 社区实践
 
-### 1. 企业痛点（Business & Infra Pain Point）
+### 1. 场景痛点（Production Scenario & Bottleneck）
 在异构 AI 芯片（如昇腾 NPU / GPU）的底层软件栈中，**算子数值精度缺陷（Numerical Precision Defects）**是最隐蔽、破坏力最强的隐患之一：
 - **静默错误（Silent Data Corruption）**：算子不报错、不崩溃，却在特定 shape、tiling 对齐或低精度/混合精度（FP16/BF16）组合下输出错误数值，导致万卡训练发散或线上推理质量劣化。
 - **传统测试盲目且低效**：算子参数空间巨大，随机 Fuzzing 很难命中多条件叠加的真实缺陷边界。
@@ -22,7 +22,7 @@ excerpt: "Empirical study of 555 CANN precision bugs + risk-guided agentic testi
 - **风险引导的 Agentic 测试（OpRaptor）**：结合**缺陷触发模式库**与**算子源码特征**，由 Planner 按风险动态分配测试预算，形成“输入生成 → 多后端执行（CPU/GPU/NPU）→ 反馈精化”的自动化闭环。
 - **大规模集群自动化测试平台**：在真实异构集群上跑通“规格解析 → 输入生成 → 多后端差分验证 → 资源调度”全流程流水线。
 
-### 3. 企业级收益与开源社区影响（Enterprise ROI & Open-Source Impact）
+### 3. 实测效果与开源落地（Verified Impact & Open-Source）
 - **大规模开源社区贡献**：截止 2026 年 11 月，向昇腾 **CANN 开源社区累计提交 126 个真实精度缺陷 Issue，其中 91 个修复 PR 已被官方合入**。
 - **企业内部测试团队采纳**：自动化测试流水线已被相关内部测试团队大规模投入使用，持续在上线前拦截此前未知的底层算子精度缺陷，直接降低硬件软件栈交付风险与人工排障成本。
 

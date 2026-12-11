@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hardware-isolated Ascend 910B3 inference benchmark extension with frozen verifiers: 25.8x B=1 &amp; 14.55x B=8 decode speedup on Qwen3-8B, 2.70x throughput gain on vLLM-Ascend across 118 verified runs.">
+    <title>RSI-Infra Bench: Ascend 910B3 Inference Optimization Extension - Yujie Huang</title>
+    <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+    <link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/solid.min.css">
+    <link rel="stylesheet" href="/fontawesome/brands.min.css">
+    <link rel="preload" href="/data/content.json" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/data/backgrounds.json" as="fetch" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body class="article-page" data-article-page>
+<a href="#article-content" class="skip-link">Skip to article</a>
+<div class="page-background" aria-hidden="true"></div>
+<div class="page-wrapper">
+<div class="content-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <a class="profile-image-frame" href="/" aria-label="Return to homepage">
+                <img src="/assets/avatar.jpg" class="profile-img" alt="Yujie Huang">
+            </a>
+            <h1 class="profile-name">Yujie Huang<br><span lang="zh" style="font-size:1.1rem;font-weight:400">黄宇杰</span></h1>
+            <div class="profile-title">Ph.D. Student</div>
+            <div class="profile-affiliation">CUHK, CSE</div>
+            <div class="profile-links">
+                <a href="mailto:yjhuang@cse.cuhk.edu.hk" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/hyjack-00" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            </div>
+            <div class="sidebar-section" id="education">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-section" id="experience">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <p>Loading...</p>
+            </div>
+            <div class="sidebar-stats"></div>
+            <div class="sidebar-footer"></div>
+        </div>
+    </aside>
+
+    <main class="main-content article-main" id="article-content">
+        <div class="article-layout">
+            <a class="article-back" href="/#blog"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Blog</a>
+            <article class="content-card article-card">
+                <header class="article-heading">
+                    <p class="article-category">Research</p>
+                    <h1 class="article-title-heading">RSI-Infra Bench: Ascend 910B3 Inference Optimization Extension</h1>
+                    <time class="article-published" datetime="2026-12-11"><i class="fas fa-calendar-days" aria-hidden="true"></i>2026-12-11</time>
+                </header>
+                <div class="article-body"><!-- Generated from the co-located index.md file. -->
+<blockquote>
+<p><strong>Hardware / Stack</strong>: Ascend 910B3 (64GB HBM) + Kunpeng-920 Host · PyTorch-NPU &amp; vLLM-Ascend v0.30.0<br>
+<strong>Scale</strong>: 2 Isolated Inference Tasks · <strong>118 Verified Runs</strong> · <strong>4h 11m</strong> Real NPU Optimization · Frozen Verifier</p>
+</blockquote>
+<hr>
+<h2 id="中文介绍昇腾推理栈标准化评测基准与极限性能调优">中文介绍：昇腾推理栈标准化评测基准与极限性能调优</h2>
+<h3 id="1-场景背景与生态空白Scenario--Gap">1. 场景背景与生态空白（Scenario &amp; Gap）</h3>
+<p>当前面向自主编程 Agent 的基础设施优化基准（如 RSI-Infra Bench）在昇腾生态的已有 8 个迁移任务全部为训练或后训练负载，而社区相关推理基准（如 <code>ml-rsi-inference-bench</code>）仅面向 CUDA GPU。<strong>昇腾 910B3 推理栈</strong>（涵盖 Kunpeng-920 Host 调度下发、ACLGraph 图捕获、FRACTAL_NZ 数据排布、FIA 融合注意力与 vLLM-Ascend 显存池管理）缺乏隔离、防作弊的标准化推理评测题目。</p>
+<h3 id="2-双推理题目设计与实测结果Tasks--Verified-Speedups">2. 双推理题目设计与实测结果（Tasks &amp; Verified Speedups）</h3>
+<p>基于 Harbor/Docker 硬件设备隔离（独立挂载 <code>/dev/davinci0</code> 与 <code>/dev/davinci3</code>）和<strong>冻结验证器（Frozen Verifier，防止 Reward Hacking）</strong>，构建并实测验证了两类代表性推理任务：</p>
+<ul>
+<li><strong>Task 1 · PyTorch-NPU 自回归解码优化（<code>Qwen3-8B BF16</code>，41 次验证实验）</strong>：
+<ul>
+<li><code>B=1</code> 解码吞吐：<strong>5.84 → 150.6 tok/s（25.8× 加速，PASS）</strong></li>
+<li><code>B=8</code> 批处理吞吐：<strong>46.44 → 676.1 tok/s（14.55× 加速，PASS）</strong></li>
+</ul>
+</li>
+<li><strong>Task 2 · vLLM-Ascend 在线服务吞吐优化（<code>v0.30.0</code>，64-prompt 负载 + 8 Greedy Probes，77 次验证实验）</strong>：
+<ul>
+<li>输出吞吐：<strong>264.6 → 713.8 tok/s（2.70× 加速，PASS）</strong></li>
+</ul>
+</li>
+</ul>
+<h3 id="3-最困难的工程挑战与解决方案">3. 最困难的工程挑战与解决方案</h3>
+<ul>
+<li><strong>最困难的点</strong>：在昇腾 910B3 异构架构下，PyTorch-NPU 侧的瓶颈高度隐蔽——Kunpeng-920 Host 侧 Python/C++ 算子下发开销常成为比 NPU 计算更早撞墙的瓶颈；同时在自动化 Agent 长周期迭代优化中，极易出现通过放宽精度或篡改评测逻辑“刷分”的 Reward Hacking 风险。</li>
+<li><strong>解决过程</strong>：
+<ol>
+<li><strong>严格设备隔离 + 冻结验证器</strong>：为每个任务设计独立的 Docker 容器、单卡 NPU 挂载以及只读冻结的 <code>verify.py</code> + <code>ref_outputs.json</code>（含 Greedy Probes 逐 Token 正确性核对），确保所有加速比均在严格数值等价下取得。</li>
+<li><strong>全栈推理优化</strong>：围绕 Host 下发瓶颈、ACLGraph 图执行、FRACTAL_NZ 内存布局、FIA 融合注意力与 vLLM-Ascend 显存池配置完成 118 次端到端实测验证，验证了题目的高优化上限与可复现性。</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2 id="English-Overview-Ascend-910B3-Inference-Extension-for-RSI-Infra-Bench">English Overview: Ascend 910B3 Inference Extension for RSI-Infra Bench</h2>
+<h3 id="1-Scenario--Benchmark-Gap">1. Scenario &amp; Benchmark Gap</h3>
+<p>Existing Ascend tasks in RSI-Infra Bench focused exclusively on training and post-training workloads, while inference-focused benchmarks (e.g., <code>ml-rsi-inference-bench</code>) targeted CUDA GPUs only. There was no standardized, hardware-isolated benchmark for the <strong>Ascend 910B3 inference stack</strong> (Kunpeng-920 host dispatch, ACLGraph, FRACTAL_NZ layout, FIA fused attention, and vLLM-Ascend memory-pool tuning).</p>
+<h3 id="2-Benchmark-Tasks--Verified-Speedups-118-Runs-4h-11m-NPU-Time">2. Benchmark Tasks &amp; Verified Speedups (118 Runs, 4h 11m NPU Time)</h3>
+<p>Engineered two Docker-isolated tasks backed by <strong>Frozen Verifiers</strong> (<code>verify.py</code> + <code>ref_outputs.json</code> / Greedy Probes) to prevent reward hacking:</p>
+<ul>
+<li><strong>Task 1 (<code>task1-qwen3-8b-decode-npu</code>, Qwen3-8B BF16, 41 runs)</strong>: <code>B=1</code> decode throughput <strong>5.84 → 150.6 tok/s (<code>25.8×</code>)</strong>; <code>B=8</code> batch throughput <strong>46.44 → 676.1 tok/s (<code>14.55×</code>)</strong>.</li>
+<li><strong>Task 2 (<code>task2-vllm-ascend-serving</code>, vLLM-Ascend v0.30.0, 77 runs)</strong>: Output throughput <strong>264.6 → 713.8 tok/s (<code>2.70×</code>)</strong> under 64-prompt serving workload + 8 greedy correctness probes.</li>
+</ul>
+<h3 id="3-Hardest-Challenge--Solution">3. Hardest Challenge &amp; Solution</h3>
+<ul>
+<li><strong>Hardest Challenge</strong>: Identifying and eliminating Kunpeng-920 host-dispatch bottlenecks on Ascend 910B3 while guaranteeing zero reward hacking across multi-hour autonomous optimization loops.</li>
+<li><strong>Solution</strong>: Enforced strict per-NPU Docker isolation and read-only frozen verifiers with exact output/probe checks, then validated full-stack optimizations across ACLGraph, FRACTAL_NZ, FIA fused attention, and vLLM-Ascend memory-pool configurations over 118 verified runs.</li>
+</ul>
+                </div>
+            </article>
+            <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-older" href="/2026/12/10/simserving-llm-serving-tuning/"><span>Older</span><strong>SimServing &amp; msmodeling: Evolution-Resilient LLM Serving Tuning (ASE 2026)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>
+        </div>
+    </main>
+</div>
+</div>
+
+<div class="floating-background-control">
+    <button class="background-open-button background-open-button--floating" type="button" aria-label="Show full background image" aria-expanded="false" aria-controls="backgroundOverlay">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="full-background-overlay" id="backgroundOverlay" aria-hidden="true">
+    <div class="background-meta">
+        <button class="background-close-button" type="button" aria-label="Return to page content">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+        <p class="background-credit" aria-live="polite"></p>
+    </div>
+</div>
+
+<script src="/js/background-manager.js"></script>
+<script src="/js/content-renderer.js"></script>
+</body>
+</html>

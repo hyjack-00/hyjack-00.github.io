@@ -2,7 +2,7 @@
 title: "Why Does the LLM Stop Computing: Empirical Study of 705 LLM Failures (TOSEM 2026 Under Review)"
 date: "2026-12-04"
 category: "Research"
-excerpt: "Empirical analysis of 705 user-reported failures across DeepSeek, Llama, and Qwen ecosystems, providing production reliability blueprints for self-hosted LLMs."
+excerpt: "Empirical analysis of 705 user-reported failures across DeepSeek, Llama, and Qwen ecosystems, providing reliability blueprints for self-hosted LLMs."
 ---
 
 > **Venue / Status**: TOSEM 2026 (Under Review)  
@@ -13,7 +13,7 @@ excerpt: "Empirical analysis of 705 user-reported failures across DeepSeek, Llam
 
 ## 中文介绍：开源大模型部署可靠性全景实证研究
 
-### 1. 企业痛点（Business & Infra Pain Point）
+### 1. 场景痛点（Production Scenario & Bottleneck）
 随着 DeepSeek、Llama、Qwen 等开源大模型成为企业私有化部署的主流选择，工程团队在实际落地中频繁遭遇各类隐蔽故障——从底层 CUDA/环境依赖崩溃、Tokenizer 静默功能缺陷，到微调与推理阶段截然不同的配置陷阱。缺乏系统性的故障画像使得企业反复“踩坑”。
 
 ### 2. 核心发现与工程指导价值（Key Findings & Engineering Insights）
@@ -22,7 +22,7 @@ excerpt: "Empirical analysis of 705 user-reported failures across DeepSeek, Llam
 - 揭示了部署障碍在**微调（Fine-tuning）**与**推理（Inference）**阶段之间的迁移规律。
 - 公开发布高质量故障数据集，为企业构建自动化自检工具与可靠性护栏提供数据基座。
 
-### 3. 企业级收益（Enterprise Value）
+### 3. 实际效果与工程价值（Practical Impact）
 - **降低企业私有化部署试错成本**：为 AI 平台团队提供“避坑清单”与自动化 Preflight Check 设计依据，直接减少开源模型上线时的排障人力消耗。
 
 ---

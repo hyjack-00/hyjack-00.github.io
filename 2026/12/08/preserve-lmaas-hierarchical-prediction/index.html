@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Two-tier workload &amp; request-demand prediction for proactive scaling and routing: -49.38% GPU resource consumption, -41.3% TTFT tail latency, +0.23% overhead.">
+    <meta name="description" content="Two-tier workload &amp; request-demand prediction ready for real MaaS platforms: -49.38% GPU resource consumption, -41.3% TTFT tail latency, +0.23% overhead.">
     <title>PreServe: Intelligent Management for LMaaS via Hierarchical Prediction (ICSE 2026 Distinguished Paper) - Yujie Huang</title>
     <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
     <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
@@ -62,8 +62,8 @@
 <strong>Links</strong>: <a href="https://www.zhihan-jiang.com/files/ICSE26/PreServe.pdf" target="_blank" rel="noopener noreferrer" class="link">ICSE'26 PDF <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a> · <a href="https://arxiv.org/abs/2504.03702" target="_blank" rel="noopener noreferrer" class="link">arXiv <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a> · <a href="https://github.com/OpsPAI/PreServe" target="_blank" rel="noopener noreferrer" class="link">Code (<code>OpsPAI/PreServe</code>) <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a></p>
 </blockquote>
 <hr>
-<h2 id="中文介绍LMaaS-平台弹性扩缩容与降本增效">中文介绍：LMaaS 平台弹性扩缩容与降本增效</h2>
-<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<h2 id="中文介绍MaaS-平台两级预测式弹性扩缩容与路由">中文介绍：MaaS 平台两级预测式弹性扩缩容与路由</h2>
+<h3 id="1-场景痛点Production-Scenario--Bottleneck">1. 场景痛点（Production Scenario &amp; Bottleneck）</h3>
 <p>在大型语言模型即服务（LMaaS）生产平台中，流量兼具<strong>日周期波动与突发峰值</strong>，且单请求的 Prompt/Response 长度差异极大（KV Cache 显存占用动态增长）：</p>
 <ul>
 <li><strong>被动扩缩容永远慢半拍</strong>：等 GPU 负载飙升再扩容，冷启动期间必然出现严重的尾延迟（TTFT）违约；为了保 SLO 而常驻冗余算力又造成巨额 GPU 闲置浪费。</li>
@@ -76,11 +76,11 @@
 <li><strong>请求级细粒度预测</strong>：逐请求估计未来显存与计算资源需求，精准推演每个推理实例在“下一时刻”的真实负载。</li>
 <li><strong>两级主动调度闭环</strong>：同时结合“当前负载 + 预测未来负载”，驱动多实例<strong>主动弹性扩缩容（Proactive Scaling）<strong>与</strong>未来负载感知路由（Load-Aware Routing）</strong>。</li>
 </ul>
-<h3 id="3-企业级收益与业务价值Enterprise-ROI--Impact">3. 企业级收益与业务价值（Enterprise ROI &amp; Impact）</h3>
+<h3 id="3-实测效果与真实落地Verified-Impact--MaaS-Deployment">3. 实测效果与真实落地（Verified Impact &amp; MaaS Deployment）</h3>
 <ul>
 <li><strong>极致降本</strong>：在真实生产数据集评估中，<strong>GPU 资源消耗降低 49.38%</strong>，直接转化为近一半的推理算力成本节省。</li>
 <li><strong>SLO 体验跃升</strong>：<strong>TTFT 尾延迟降低 41.3%</strong>，显著提升高并发突发流量下的用户体验稳定性。</li>
-<li><strong>超低系统开销</strong>：预测与调度决策仅引入 <strong>0.23%</strong> 的额外开销，完全满足生产级高并发低延迟要求；代码已在 <code>OpsPAI/PreServe</code> 开源。</li>
+<li><strong>超低系统开销</strong>：预测与调度决策仅引入 <strong>0.23%</strong> 的额外开销，完全满足生产级高并发低延迟要求；预测器设计轻量且可直接应用于真实 MaaS 平台，代码已在 <code>OpsPAI/PreServe</code> 开源。</li>
 </ul>
 <hr>
 <h2 id="English-Overview-Cost-Efficient-Elastic-Serving-for-Production-LMaaS">English Overview: Cost-Efficient Elastic Serving for Production LMaaS</h2>

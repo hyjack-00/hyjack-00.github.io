@@ -61,8 +61,8 @@
 <strong>Authors</strong>: Yuedong Zhong, Guangba Yu, <strong>Yujie Huang</strong>, Michael R. Lyu</p>
 </blockquote>
 <hr>
-<h2 id="中文介绍面向单体-LLM-推理引擎的分层持续测试">中文介绍：面向单体 LLM 推理引擎的分层持续测试</h2>
-<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<h2 id="中文介绍单体-LLM-推理引擎的分层持续测试">中文介绍：单体 LLM 推理引擎的分层持续测试</h2>
+<h3 id="1-场景痛点Production-Scenario--Bottleneck">1. 场景痛点（Production Scenario &amp; Bottleneck）</h3>
 <p>现代 LLM 推理引擎（如 vLLM、SGLang 等）是高度耦合的庞大单体系统，涵盖模型加载、调度器、Continuous Batching、KV Cache、并行通信与底层算子。企业在 CI/CD 持续集成中面临：</p>
 <ul>
 <li><strong>端到端测试定位难、成本高</strong>：一旦 E2E 测试失败，很难快速定位究竟是调度逻辑、显存管理还是分布式配置出错，且每次全量 E2E 耗费大量 GPU 时间。</li>
@@ -76,7 +76,7 @@
 <li><strong>集成测试（Integration Testing）</strong>：覆盖跨组件交互与复杂配置组合，捕捉端到端配置级故障。</li>
 <li><strong>端到端验证与闭环反馈（E2E &amp; Feedback Loop）</strong>：将失败样本回流作为下一轮测试用例生成的先验，持续强化回归防护网。</li>
 </ol>
-<h3 id="3-企业级收益Enterprise-Value">3. 企业级收益（Enterprise Value）</h3>
+<h3 id="3-实际效果与工程价值Practical-Impact">3. 实际效果与工程价值（Practical Impact）</h3>
 <ul>
 <li><strong>左移缺陷发现（Shift-Left Quality）</strong>：在低成本的静态与单元阶段拦截大部分缺陷，大幅减少昂贵的 GPU 端到端回归测试开销。</li>
 <li><strong>加速故障定位与发版效率</strong>：精准映射故障到具体引擎模块，缩短研发团队的 Debug 周期与 CI 反馈时间。</li>

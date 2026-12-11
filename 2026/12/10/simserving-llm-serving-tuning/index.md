@@ -11,9 +11,9 @@ excerpt: "Hybrid native-execution simulation for LLM serving config tuning: 21.1
 
 ---
 
-## 中文介绍：面向企业的降本增效与开源落地
+## 中文介绍：LLM 推理配置调优与开源生态落地
 
-### 1. 企业痛点（Business & Infra Pain Point）
+### 1. 场景痛点（Production Scenario & Bottleneck）
 在大规模 LLM 推理服务部署中（如 vLLM、MindIE 等引擎），吞吐量与尾延迟（TTFT/TPOT）高度依赖并行策略、Batching 大小、KV Cache 显存比例等数十个配置参数。企业在生产上线前通常面临两大难题：
 - **真实集群压测极慢且昂贵**：每次配置评估都需要占用多卡 GPU/NPU 跑完整推理负载，搜索空间大、算力成本高昂。
 - **传统离散事件模拟器快速失真**：vLLM 等开源引擎迭代极快，重写调度与显存管理逻辑的模拟器很快与上游语义脱节，维护成本极高。
@@ -24,7 +24,7 @@ excerpt: "Hybrid native-execution simulation for LLM serving config tuning: 21.1
 - **可插拔延迟估计器（Pluggable Estimator）**：仅拦截高开销的 GPU/NPU 算子计算，替换为轻量级延迟预测模型。
 - **自动化配置搜索**：结合可并行的粒子群优化（PSO）与代理模型，在无卡或极低算力开销下高效搜索最优部署配置。
 
-### 3. 企业级收益与开源社区影响（Enterprise ROI & Open-Source Impact）
+### 3. 实测效果与开源落地（Verified Impact & Open-Source）
 - **算力成本与调优效率**：模拟调优加速最高达 **21.18×**，大幅削减上线前的 GPU/NPU 压测算力消耗。
 - **预测保真度与吞吐收益**：吞吐量预测误差从 **13.8% 降至 4.9%**；自动搜索出的配置带来最高 **+10.2%** 的真实吞吐量提升。
 - **开源社区长期落地（`msmodeling`）**：作为昇腾 GitCode 社区 `MindStudio-Modeling` 仓库贡献者，我将 SimServing 模拟器与调优闭环接入真实推理生态（**vLLM / MindIE / AISBench**），并将搜索策略从论文中的 PSO 持续演进至 **TPE（树状结构 Parzen 估计器）** 以及 **Agent 驱动的自动化调优**。

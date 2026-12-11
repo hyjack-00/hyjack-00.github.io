@@ -63,7 +63,7 @@
 </blockquote>
 <hr>
 <h2 id="中文介绍万卡级集群的可审计多智能体故障诊断">中文介绍：万卡级集群的可审计多智能体故障诊断</h2>
-<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<h3 id="1-场景痛点Production-Scenario--Bottleneck">1. 场景痛点（Production Scenario &amp; Bottleneck）</h3>
 <p>在<strong>万卡级大规模 LLM 训推集群</strong>中，硬件、网络、驱动与框架故障频发，每次停机都意味着巨额算力损失。传统基于通用 LLM Agent 的故障排查存在两大生产障碍：</p>
 <ul>
 <li><strong>自由探索不可控且幻觉严重</strong>：纯探索式 Agent 在海量日志与监控指标中容易走偏，诊断耗时不可预测。</li>
@@ -76,7 +76,7 @@
 <li><strong>规划 · Plan Agent</strong>：针对实时告警动态组合相关原子 SOP，合成一棵可验证的<strong>检查树（SOPCT）</strong>。</li>
 <li><strong>在线 · Check Agent</strong>：沿检查树逐步验证候选根因，自动剪枝无证据支持的分支，并输出<strong>可供 SRE 人工核查的完整证据链</strong>。</li>
 </ul>
-<h3 id="3-企业级收益与生产验证Enterprise-ROI--Production-Scale">3. 企业级收益与生产验证（Enterprise ROI &amp; Production Scale）</h3>
+<h3 id="3-生产规模验证与实测效果Production-Scale-Validation">3. 生产规模验证与实测效果（Production-Scale Validation）</h3>
 <ul>
 <li><strong>万卡级生产集群实测</strong>：在拥有 <strong>10,000+ 加速器</strong>的真实生产基础设施上完成评估与验证。</li>
 <li><strong>秒级故障定位（TTI）</strong>：将根因识别时间（Time-to-Identify）压缩至<strong>秒级</strong>，大幅减少集群停机导致的算力空转损失。</li>

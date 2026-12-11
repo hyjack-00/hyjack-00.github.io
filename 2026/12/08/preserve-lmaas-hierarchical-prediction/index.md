@@ -2,7 +2,7 @@
 title: "PreServe: Intelligent Management for LMaaS via Hierarchical Prediction (ICSE 2026 Distinguished Paper)"
 date: "2026-12-08"
 category: "Research"
-excerpt: "Two-tier workload & request-demand prediction for proactive scaling and routing: -49.38% GPU resource consumption, -41.3% TTFT tail latency, +0.23% overhead."
+excerpt: "Two-tier workload & request-demand prediction ready for real MaaS platforms: -49.38% GPU resource consumption, -41.3% TTFT tail latency, +0.23% overhead."
 ---
 
 > **Venue / Award**: ICSE 2026 — **ACM SIGSOFT Distinguished Paper Award** (Second Author)  
@@ -11,9 +11,9 @@ excerpt: "Two-tier workload & request-demand prediction for proactive scaling an
 
 ---
 
-## 中文介绍：LMaaS 平台弹性扩缩容与降本增效
+## 中文介绍：MaaS 平台两级预测式弹性扩缩容与路由
 
-### 1. 企业痛点（Business & Infra Pain Point）
+### 1. 场景痛点（Production Scenario & Bottleneck）
 在大型语言模型即服务（LMaaS）生产平台中，流量兼具**日周期波动与突发峰值**，且单请求的 Prompt/Response 长度差异极大（KV Cache 显存占用动态增长）：
 - **被动扩缩容永远慢半拍**：等 GPU 负载飙升再扩容，冷启动期间必然出现严重的尾延迟（TTFT）违约；为了保 SLO 而常驻冗余算力又造成巨额 GPU 闲置浪费。
 - **传统负载均衡只看“当前状态”**：忽略正在生成中的请求未来还会持续占用显存与算力，导致路由决策很快引发局部实例过载。
@@ -24,10 +24,10 @@ PreServe 将服务管理从“被动响应”升级为**基于分层预测的主
 - **请求级细粒度预测**：逐请求估计未来显存与计算资源需求，精准推演每个推理实例在“下一时刻”的真实负载。
 - **两级主动调度闭环**：同时结合“当前负载 + 预测未来负载”，驱动多实例**主动弹性扩缩容（Proactive Scaling）**与**未来负载感知路由（Load-Aware Routing）**。
 
-### 3. 企业级收益与业务价值（Enterprise ROI & Impact）
+### 3. 实测效果与真实落地（Verified Impact & MaaS Deployment）
 - **极致降本**：在真实生产数据集评估中，**GPU 资源消耗降低 49.38%**，直接转化为近一半的推理算力成本节省。
 - **SLO 体验跃升**：**TTFT 尾延迟降低 41.3%**，显著提升高并发突发流量下的用户体验稳定性。
-- **超低系统开销**：预测与调度决策仅引入 **0.23%** 的额外开销，完全满足生产级高并发低延迟要求；代码已在 `OpsPAI/PreServe` 开源。
+- **超低系统开销**：预测与调度决策仅引入 **0.23%** 的额外开销，完全满足生产级高并发低延迟要求；预测器设计轻量且可直接应用于真实 MaaS 平台，代码已在 `OpsPAI/PreServe` 开源。
 
 ---
 

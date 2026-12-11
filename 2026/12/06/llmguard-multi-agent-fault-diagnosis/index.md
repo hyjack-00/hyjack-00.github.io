@@ -13,7 +13,7 @@ excerpt: "Verifiable SOP Checking Tree & auditable evidence chain for multi-agen
 
 ## 中文介绍：万卡级集群的可审计多智能体故障诊断
 
-### 1. 企业痛点（Business & Infra Pain Point）
+### 1. 场景痛点（Production Scenario & Bottleneck）
 在**万卡级大规模 LLM 训推集群**中，硬件、网络、驱动与框架故障频发，每次停机都意味着巨额算力损失。传统基于通用 LLM Agent 的故障排查存在两大生产障碍：
 - **自由探索不可控且幻觉严重**：纯探索式 Agent 在海量日志与监控指标中容易走偏，诊断耗时不可预测。
 - **缺乏可审计的证据链**：SRE 团队无法信任“黑箱结论”，仍需人工二次复核，无法真正缩短 MTTR/TTI。
@@ -24,7 +24,7 @@ LLMGuard 将故障根因排查建模为**受控、可验证的树搜索问题**�
 - **规划 · Plan Agent**：针对实时告警动态组合相关原子 SOP，合成一棵可验证的**检查树（SOPCT）**。
 - **在线 · Check Agent**：沿检查树逐步验证候选根因，自动剪枝无证据支持的分支，并输出**可供 SRE 人工核查的完整证据链**。
 
-### 3. 企业级收益与生产验证（Enterprise ROI & Production Scale）
+### 3. 生产规模验证与实测效果（Production-Scale Validation）
 - **万卡级生产集群实测**：在拥有 **10,000+ 加速器**的真实生产基础设施上完成评估与验证。
 - **秒级故障定位（TTI）**：将根因识别时间（Time-to-Identify）压缩至**秒级**，大幅减少集群停机导致的算力空转损失。
 - **诊断准确率大幅领先**：相比 SOTA 方法准确率最高提升 **+12.6%**，且每条诊断结论均附带可审计证据链，真正达到企业 SRE 可信赖标准。

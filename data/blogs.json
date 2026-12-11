@@ -1,6 +1,13 @@
 {
   "posts": [
     {
+      "date": "2026-12-11",
+      "title": "RSI-Infra Bench: Ascend 910B3 Inference Optimization Extension",
+      "excerpt": "Hardware-isolated Ascend 910B3 inference benchmark extension with frozen verifiers: 25.8x B=1 & 14.55x B=8 decode speedup on Qwen3-8B, 2.70x throughput gain on vLLM-Ascend across 118 verified runs.",
+      "category": "Research",
+      "url": "/2026/12/11/rsi-infra-bench-ascend-inference/"
+    },
+    {
       "date": "2026-12-10",
       "title": "SimServing & msmodeling: Evolution-Resilient LLM Serving Tuning (ASE 2026)",
       "excerpt": "Hybrid native-execution simulation for LLM serving config tuning: 21.18x faster search, +10.2% throughput, error 13.8%->4.9%, integrated into Ascend MindStudio-Modeling (vLLM/MindIE/AISBench).",
@@ -17,7 +24,7 @@
     {
       "date": "2026-12-08",
       "title": "PreServe: Intelligent Management for LMaaS via Hierarchical Prediction (ICSE 2026 Distinguished Paper)",
-      "excerpt": "Two-tier workload & request-demand prediction for proactive scaling and routing: -49.38% GPU resource consumption, -41.3% TTFT tail latency, +0.23% overhead.",
+      "excerpt": "Two-tier workload & request-demand prediction ready for real MaaS platforms: -49.38% GPU resource consumption, -41.3% TTFT tail latency, +0.23% overhead.",
       "category": "Research",
       "url": "/2026/12/08/preserve-lmaas-hierarchical-prediction/"
     },
@@ -45,7 +52,7 @@
     {
       "date": "2026-12-04",
       "title": "Why Does the LLM Stop Computing: Empirical Study of 705 LLM Failures (TOSEM 2026 Under Review)",
-      "excerpt": "Empirical analysis of 705 user-reported failures across DeepSeek, Llama, and Qwen ecosystems, providing production reliability blueprints for self-hosted LLMs.",
+      "excerpt": "Empirical analysis of 705 user-reported failures across DeepSeek, Llama, and Qwen ecosystems, providing reliability blueprints for self-hosted LLMs.",
       "category": "Research",
       "url": "/2026/12/04/empirical-study-open-source-llm-failures/"
     },

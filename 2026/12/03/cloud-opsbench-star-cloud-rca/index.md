@@ -10,9 +10,9 @@ excerpt: "754-case interactive Kubernetes RCA benchmark with diagnostic evidence
 
 ---
 
-## 中文介绍：面向云原生与 AIOps 的可复现评测基座与动态因果根因定位
+## 中文介绍：云原生可复现 RCA 评测基座与动态因果定位
 
-### 1. 企业痛点（Business & Infra Pain Point）
+### 1. 场景痛点（Production Scenario & Bottleneck）
 企业在引入 AIOps / LLM Agent 进行云原生（Kubernetes + 微服务）故障根因分析（RCA）时面临两大核心挑战：
 - **评测失真与“蒙对答案”风险**：现有评测集难以复现真实云环境交互，且只看最终答案是否正确，无法判断 Agent 是否基于充分的诊断证据链做出决策。
 - **动态依赖演化**：云系统拓扑与服务依赖随流量和扩缩容实时变化，传统静态因果图在真实多变量时序监控数据上极易失效。
@@ -21,7 +21,7 @@ excerpt: "754-case interactive Kubernetes RCA benchmark with diagnostic evidence
 - **Cloud-OpsBench（可复现交互式评测基准）**：基于可重放的故障状态快照构建，覆盖应用服务层与 Kubernetes 平台层，包含 **754 个经运行验证的真实案例与 57 类故障**；创新引入**诊断证据图（Diagnostic Evidence Graph）**，严格区分“答案正确”与“调查证据充分”。
 - **StaR（KDD'26 · 动态图根因定位）**：结合时序记忆模块、消息传递与神经格兰杰因果（Neural Granger Causality），在依赖关系动态演化的多变量时序系统中精准追踪状态演化并定位根因。
 
-### 3. 企业级收益与学术/社区影响（Enterprise Value & Impact）
+### 3. 社区影响与实用价值（Community & Practical Impact）
 - **高影响力社区基准**：Cloud-OpsBench 在预印本阶段即获得 **27 次引用**，成为评测 11+ 主流大模型 AIOps 诊断可靠性的重要行业标尺。
 - **助力企业 AIOps 选型与上线验收**：通过“结果 + 证据过程”双重评估，帮助企业安全评估诊断 Agent 的真实生产可用性。
 

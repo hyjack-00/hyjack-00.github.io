@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Empirical analysis of 705 user-reported failures across DeepSeek, Llama, and Qwen ecosystems, providing production reliability blueprints for self-hosted LLMs.">
+    <meta name="description" content="Empirical analysis of 705 user-reported failures across DeepSeek, Llama, and Qwen ecosystems, providing reliability blueprints for self-hosted LLMs.">
     <title>Why Does the LLM Stop Computing: Empirical Study of 705 LLM Failures (TOSEM 2026 Under Review) - Yujie Huang</title>
     <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
     <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
@@ -63,7 +63,7 @@
 </blockquote>
 <hr>
 <h2 id="中文介绍开源大模型部署可靠性全景实证研究">中文介绍：开源大模型部署可靠性全景实证研究</h2>
-<h3 id="1-企业痛点Business--Infra-Pain-Point">1. 企业痛点（Business &amp; Infra Pain Point）</h3>
+<h3 id="1-场景痛点Production-Scenario--Bottleneck">1. 场景痛点（Production Scenario &amp; Bottleneck）</h3>
 <p>随着 DeepSeek、Llama、Qwen 等开源大模型成为企业私有化部署的主流选择，工程团队在实际落地中频繁遭遇各类隐蔽故障——从底层 CUDA/环境依赖崩溃、Tokenizer 静默功能缺陷，到微调与推理阶段截然不同的配置陷阱。缺乏系统性的故障画像使得企业反复“踩坑”。</p>
 <h3 id="2-核心发现与工程指导价值Key-Findings--Engineering-Insights">2. 核心发现与工程指导价值（Key Findings &amp; Engineering Insights）</h3>
 <p>我们对 <strong>DeepSeek、Llama、Qwen</strong> 三大主流开源生态中的 <strong>705 个真实用户报告故障</strong>进行了系统性实证分析：</p>
@@ -72,7 +72,7 @@
 <li>揭示了部署障碍在**微调（Fine-tuning）<strong>与</strong>推理（Inference）**阶段之间的迁移规律。</li>
 <li>公开发布高质量故障数据集，为企业构建自动化自检工具与可靠性护栏提供数据基座。</li>
 </ul>
-<h3 id="3-企业级收益Enterprise-Value">3. 企业级收益（Enterprise Value）</h3>
+<h3 id="3-实际效果与工程价值Practical-Impact">3. 实际效果与工程价值（Practical Impact）</h3>
 <ul>
 <li><strong>降低企业私有化部署试错成本</strong>：为 AI 平台团队提供“避坑清单”与自动化 Preflight Check 设计依据，直接减少开源模型上线时的排障人力消耗。</li>
 </ul>

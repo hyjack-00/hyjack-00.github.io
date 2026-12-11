@@ -10,9 +10,9 @@ excerpt: "Multi-architecture systems engineering across NVIDIA GPU, AMD DCU, and
 
 ---
 
-## 中文介绍：从汇编、算子到多卡并行的底层系统硬实力
+## 中文介绍：从汇编、GPU 算子到多卡并行的底层系统实践
 
-### 1. 为什么企业 AI Infra 团队高度看重底层 HPC 经历？
+### 1. 背景与定位（Why Low-Level Systems Matter）
 AI Infra 工程师的上限取决于对底层硬件（SM、HBM、Cache、NUMA、NVLink/RDMA）与并行编程的掌控力。超算竞赛与底层计算库研发直接证明了我在**无封装黑盒依赖下，从汇编/算子到分布式多卡调度的全栈极致调优能力**。
 
 ### 2. 核心工程成果（Engineering Achievements）
@@ -26,7 +26,7 @@ AI Infra 工程师的上限取决于对底层硬件（SM、HBM、Cache、NUMA、
 - **飞腾 ARMv8 处理器矩阵乘法计算库 — 校级优秀项目（1/17）**：
   - 面向飞腾 FT2000 系列 ARMv8（Aarch64）多核处理器，在**汇编层（Assembly）手写优化 GEMM 算子**，性能超越现有开源 BLAS 库；并完成 CSeg 稀疏矩阵乘法算法的 ARMv8 移植与优化。
 
-### 3. 企业级价值（Enterprise Value）
+### 3. 跨架构系统能力（Cross-Architecture Capability）
 - **跨架构全栈落地能力**：覆盖 **NVIDIA GPU、AMD DCU、Ascend NPU、ARMv8 CPU** 及天河/神威/曙光超算平台，精通 C/C++/Python/CUDA/HIP/MPI/OpenMP，能够快速切入企业自研推理引擎、算子库与异构集群优化一线。
 
 ---
