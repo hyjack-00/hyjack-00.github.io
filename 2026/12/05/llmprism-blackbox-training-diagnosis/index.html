@@ -94,6 +94,23 @@
 <ul>
 <li><strong>&lt;0.3% Reconstruction Error in Production</strong>: Validated in live production training deployments with negligible overhead, enabling multi-tenant platform operators to protect cluster MFU without touching user code.</li>
 </ul>
+<hr>
+<h2 id="最困难的工程挑战与解决方案--Hardest-Challenge--How-We-Solved-It">最困难的工程挑战与解决方案 / Hardest Challenge &amp; How We Solved It</h2>
+<h3 id="中文如何在零代码侵入的黑箱约束下精准重建-3D-并行训练时间线">中文：如何在“零代码侵入”的黑箱约束下精准重建 3D 并行训练时间线？</h3>
+<ul>
+<li><strong>最困难的点</strong>：多租户云训练平台出于隐私与框架多样性限制，严禁修改客户训练脚本插入 Profiler。仅靠底层混杂的网络流量包，要在没有任何任务元数据的情况下区分不同租户任务、识别 DP/TP/PP 并行策略并重建毫秒级执行时间线，是一个典型的病态逆问题。</li>
+<li><strong>解决过程</strong>：
+<ol>
+<li><strong>通信原语流量指纹建模</strong>：深入挖掘分布式训练集合通信（AllReduce / AllGather）与流水线点对点通信（P2P Send/Recv）的周期性、拓扑对称性与包大小特征，实现无侵入的任务与 3D 并行策略自动识别。</li>
+<li><strong>轻量级时间线对齐重建</strong>：基于网络流起止边界精准反推计算与通信重叠区间，在真实生产多租户训练平台上实现 <strong>&lt;0.3%</strong> 的时间线重建误差。</li>
+</ol>
+</li>
+</ul>
+<h3 id="English-Reconstructing-3D-Parallel-Training-Timelines-Purely-from-Black-Box-Network-Flows">English: Reconstructing 3D-Parallel Training Timelines Purely from Black-Box Network Flows</h3>
+<ul>
+<li><strong>Hardest Challenge</strong>: Multi-tenant cloud platforms cannot instrument customer training code for privacy and heterogeneity reasons. Inferring job boundaries, DP/TP/PP strategies, and fine-grained execution timelines purely from multiplexed network traffic is an ill-posed inverse problem.</li>
+<li><strong>Solution</strong>: Exploited deterministic collective-communication (AllReduce) and pipeline P2P traffic signatures to automatically identify jobs and 3D parallelism topologies from network telemetry, reconstructing execution timelines within <strong><code>&lt;0.3%</code> error</strong> in production with zero code intrusion.</li>
+</ul>
                 </div>
             </article>
             <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/06/llmguard-multi-agent-fault-diagnosis/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>LLMGuard: Multi-Agent Fault Diagnosis for 10,000+ Accelerator LMaaS (DSN 2026)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/04/empirical-study-open-source-llm-failures/"><span>Older</span><strong>Why Does the LLM Stop Computing: Empirical Study of 705 LLM Failures (TOSEM 2026 Under Review)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>

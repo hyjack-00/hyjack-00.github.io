@@ -44,3 +44,17 @@ Guided by empirical failure distributions across engine modules, we architect a 
 
 ### 3. Enterprise Value
 - **Lower CI GPU Cost & Faster Triage**: Shifts defect detection left to lightweight tiers while providing module-level fault localization for rapid engineering iteration.
+
+---
+
+## 最困难的工程挑战与解决方案 / Hardest Challenge & How We Solved It
+
+### 中文：如何打破单体 LLM 推理引擎“E2E 烧卡且无法定位根因”的 CI 僵局？
+- **最困难的点**：现代 LLM 推理引擎将 Python 调度器、分布式通信与底层 CUDA/NPU 算子紧密耦合。每次 PR 都跑全量端到端测试不仅 GPU 算力成本极高，而且一旦失败，报错信息往往被淹没在异步流水线中，很难快速定位是调度、显存还是配置引发的回归。
+- **解决过程**：
+  1. **故障分布驱动的四层解耦**：系统统计“引擎模块 × 观测结果”的故障分布，将验证左移拆解为静态源码推理（零 GPU）→ 模块单元测试 → 跨组件集成测试 → 按需 E2E 验证。
+  2. **失败样本闭环回流**：将高层集成/E2E 捕获的新型故障模式自动抽象沉淀为底层 Tier 1/2 的回归先验，持续降低 CI 算力开销并缩短研发 Debug 周期。
+
+### English: Breaking the GPU-Expensive, Low-Localization E2E CI Bottleneck
+- **Hardest Challenge**: Monolithic LLM inference engines tightly couple schedulers, KV-cache managers, and distributed kernels—making full E2E CI runs GPU-prohibitive and poor at pinpointing which module caused an asynchronous failure.
+- **Solution**: Used empirical module-by-module failure distributions to shift validation left across 4 decoupled tiers (zero-GPU source reasoning → unit → integration → on-demand E2E), with a failure-feedback loop that distills E2E regressions into lightweight Tier 1/2 priors.

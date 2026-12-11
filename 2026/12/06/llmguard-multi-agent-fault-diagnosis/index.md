@@ -45,3 +45,17 @@ LLMGuard reframes fault diagnosis as a **deterministic, verifiable search workfl
 ### 3. Quantified Business Impact & Production Scale
 - **Validated on 10,000+ Accelerators**: Proven on real large-scale production AI infrastructure.
 - **Seconds-Level TTI & +12.6% Accuracy**: Reduces Time-to-Identify to seconds while improving root-cause accuracy by up to **+12.6% over SOTA**, directly cutting cluster downtime and SRE toil.
+
+---
+
+## 最困难的工程挑战与解决方案 / Hardest Challenge & How We Solved It
+
+### 中文：如何在万卡集群噪声遥测中抑制 Agent 幻觉并赢得 SRE 信任？
+- **最困难的点**：在万卡级生产集群中，一次硬件或网络抖动会瞬间触发成百上千条衍生告警。自由探索式 LLM Agent 极易在海量噪声日志中发散、产生幻觉根因，且缺乏可追溯的排查逻辑，一线 SRE 绝不敢在高压事故现场直接采信“黑箱结论”。
+- **解决过程**：
+  1. **确定性检查树（SOPCT）约束搜索空间**：离线将企业 SRE 排障手册（TSG）编译为带工具调用的原子 SOP，在线由 Plan Agent 动态合成为可验证的检查树，彻底消除无边界自由发散。
+  2. **证据链剪枝与可审计输出**：Check Agent 沿树逐步调用监控工具验证假设、剪枝无证据分支，并输出可供 SRE 人工秒级核查的完整证据链，在万卡集群实现秒级 TTI 与 `+12.6%` 准确率提升。
+
+### English: Taming Agent Hallucinations & Noisy Telemetry at 10,000+ Accelerator Scale
+- **Hardest Challenge**: In 10k-accelerator clusters, a single fault triggers cascading alert storms. Free-form LLM agents hallucinate or wander through noisy telemetry, producing opaque conclusions that on-call SREs cannot trust during live outages.
+- **Solution**: Replaced unbounded exploration with a deterministic **SOP Checking Tree (SOPCT)** compiled from real SRE troubleshooting guides; Check Agents verify each branch via live tools, prune unsupported hypotheses, and emit a fully auditable evidence chain (seconds-level TTI, `+12.6%` accuracy over SOTA).

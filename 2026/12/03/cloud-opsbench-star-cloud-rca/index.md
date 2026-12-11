@@ -38,3 +38,17 @@ Adopting LLM agents and AIOps for cloud/Kubernetes root cause analysis (RCA) is 
 
 ### 3. Enterprise & Community Impact
 - Already cited **27 times**, Cloud-OpsBench gives platform engineering teams a rigorous standard to vet AIOps agents before granting production troubleshooting access.
+
+---
+
+## 最困难的工程挑战与解决方案 / Hardest Challenge & How We Solved It
+
+### 中文：如何解决云原生 RCA “评测无法复现交互”与“动态拓扑因果漂移”两大难题？
+- **最困难的点**：一方面，传统 AIOps 评测仅靠静态日志且只看最终答案对错，无法复现真实 Kubernetes 交互排障，更无法识别大模型“蒙对答案但推理胡扯”的隐患；另一方面，真实云集群在扩缩容与流量波动下服务依赖实时变化，静态因果图极易失效。
+- **解决过程**：
+  1. **可重放交互快照 + 诊断证据图（Cloud-OpsBench）**：构建包含 754 个运行验证案例与 57 类故障的交互式快照环境，并引入诊断证据图同时评估“结论正确性”与“证据充分性”（已获 27 次引用）。
+  2. **记忆增强动态因果发现（StaR, KDD'26）**：融合时序记忆模块、消息传递与神经格兰杰因果，实时追踪动态演化的服务依赖状态并精准定位根因。
+
+### English: Solving Interactive Benchmark Reproducibility & Dynamic Topology Drift in Cloud RCA
+- **Hardest Challenge**: Static log benchmarks fail to capture interactive Kubernetes troubleshooting or separate lucky guesses from evidence-backed reasoning; meanwhile, autoscaling and bursty traffic continuously shift service dependencies, breaking static causal graphs.
+- **Solution**: Engineered reproducible interactive incident snapshots (754 verified cases, 57 fault types) evaluated via **diagnostic evidence graphs** in Cloud-OpsBench, and combined temporal memory, message passing, and neural Granger causality in StaR to track evolving dependencies.

@@ -94,6 +94,23 @@
 <li><strong>126 Issues Filed, 91 Fix PRs Merged</strong>: As of Nov 2026, contributed <strong>126 real precision defect reports</strong> to the open-source <strong>CANN</strong> community, with <strong>91 fix PRs merged</strong> upstream.</li>
 <li><strong>Internal Production Adoption</strong>: Adopted at scale by internal QA/testing teams to continuously catch previously unknown operator precision bugs before release, hardening accelerator software reliability.</li>
 </ul>
+<hr>
+<h2 id="最困难的工程挑战与解决方案--Hardest-Challenge--How-We-Solved-It">最困难的工程挑战与解决方案 / Hardest Challenge &amp; How We Solved It</h2>
+<h3 id="中文如何攻克多条件叠加触发与跨后端浮点误报爆炸">中文：如何攻克“多条件叠加触发”与“跨后端浮点误报爆炸”？</h3>
+<ul>
+<li><strong>最困难的点</strong>：一方面，实证发现 <strong>67.7% 的真实算子精度缺陷需要多个边界条件同时叠加</strong>（如非规整 Shape + Tiling 对齐 + FP16/BF16 混合精度），传统随机 Fuzzing 几乎无法命中；另一方面，CPU/GPU/NPU 硬件累加顺序与舍入行为天然存在微小差异，直接做差分比对会产生海量假阳性（误报），导致社区维护者无法采信。</li>
+<li><strong>解决过程</strong>：
+<ol>
+<li><strong>实证驱动的风险引导</strong>：从 555 个真实 CANN 故障中提炼出 6 大类 / 31 个可复用触发模式库，结合算子源码特征由 Planner 动态倾斜测试预算至高风险分支。</li>
+<li><strong>精度感知的差分 Oracle 校准</strong>：针对 FP16/BF16/FP32 不同数据类型精细校准 <code>rtol/atol</code> 容差阈值并结合多后端交叉验证，彻底过滤良性浮点舍入噪声，最终向 CANN 社区提交 126 个高置信度 Issue 并获 91 个修复 PR 合入。</li>
+</ol>
+</li>
+</ul>
+<h3 id="English-Overcoming-Compound-Multi-Trigger-Blindness--Differential-False-Positives">English: Overcoming Compound Multi-Trigger Blindness &amp; Differential False Positives</h3>
+<ul>
+<li><strong>Hardest Challenge</strong>: <strong>67.7% of real operator precision bugs require compound multi-condition triggers</strong> (non-aligned shapes + tiling boundaries + FP16/BF16), defeating random fuzzing; meanwhile, benign hardware rounding/accumulation differences across CPU/GPU/NPU cause severe false-positive explosions in naive differential testing.</li>
+<li><strong>Solution</strong>: Distilled a 6-category / 31-trigger defect taxonomy from 555 real CANN bugs to guide a source-aware risk Planner, and calibrated precision-aware <code>rtol/atol</code> multi-backend differential oracles to filter benign numerical noise—yielding 126 verified issues and 91 merged fix PRs.</li>
+</ul>
                 </div>
             </article>
             <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/10/simserving-llm-serving-tuning/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>SimServing &amp; msmodeling: Evolution-Resilient LLM Serving Tuning (ASE 2026)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/08/preserve-lmaas-hierarchical-prediction/"><span>Older</span><strong>PreServe: Intelligent Management for LMaaS via Hierarchical Prediction (ICSE 2026 Distinguished Paper)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>

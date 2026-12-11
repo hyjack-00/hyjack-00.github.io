@@ -47,3 +47,18 @@ Top AI Infra teams look beyond high-level Python APIs for engineers who can prof
 
 ### 3. Enterprise Value
 - Proven **multi-architecture systems mastery** across NVIDIA GPUs, AMD DCUs, Ascend NPUs, and ARMv8 CPUs (`C/C++/Python/CUDA/HIP/MPI/OpenMP`), ready to ship production kernels and distributed serving runtimes.
+
+---
+
+## 最困难的工程挑战与解决方案 / Hardest Challenge & How We Solved It
+
+### 中文：如何跨三种截然不同的硬件瓶颈压榨出极致性能？
+- **最困难的点**：三个项目分别直面截然不同的底层硬件瓶颈——多卡 LLM 推理中的**流水线气泡与异构卡负载倾斜**（ASC）；AMD DCU 上稀疏图计算 `SpMM` 的**极度不规则访存与 Warp 负载不均**（先导杯）；以及飞腾 ARMv8 处理器上矩阵乘法的**寄存器溢出与 Cache Line 缺失**（飞腾 BLAS）。
+- **解决过程**：
+  1. **ASC 2024（全球银奖 2/300+）**：实现异步流水线并行（Async PP）细粒度 Microbatch 调度与显存复用，并设计非对称异构 DP 负载均衡消除慢卡拖尾。
+  2. **CAS-PRA（双赛题第一）**：受 CSR-5 启发重构稀疏矩阵分块与合并访存数据流，在 AMD HIP 上手写高性能 SpMM Kernel 彻底缓解 Warp 分化。
+  3. **飞腾 ARMv8（校级优秀 1/17）**：手写 Aarch64 汇编级 GEMM 微内核精细编排指令流水与缓存分块（超越开源 BLAS），并移植优化 CSeg SpGEMM。
+
+### English: Eliminating Hardware Bottlenecks Across Three Distinct Architectures
+- **Hardest Challenge**: Tackling three orthogonal hardware bottlenecks—pipeline bubbles and heterogeneous GPU stragglers in multi-GPU LLM inference (ASC), irregular memory access and warp load imbalance in sparse GCN `SpMM` on AMD DCU (CAS-PRA), and register/cache-line stalls on Phytium ARMv8 (FT2000).
+- **Solution**: Built fine-grained microbatch scheduling and asymmetric DP load balancing for async PP (ASC Silver `2/300+`), engineered a CSR-5-inspired coalesced `SpMM` HIP kernel (CAS-PRA `1st × 2`), and hand-tuned Aarch64 assembly GEMM micro-kernels with cache blocking plus CSeg SpGEMM porting (Outstanding `1/17`).

@@ -46,3 +46,17 @@ PreServe introduces a **two-tier hierarchical prediction framework** to power pr
 - **-49.38% GPU Resource Consumption**: Nearly halves serving compute costs on production traces.
 - **-41.3% TTFT Tail Latency**: Dramatically improves P99 responsiveness under bursty workloads.
 - **+0.23% Negligible Overhead & Open-Source**: Production-ready lightweight control plane, open-sourced at [`OpsPAI/PreServe`](https://github.com/OpsPAI/PreServe) and honored with the **ICSE 2026 ACM SIGSOFT Distinguished Paper Award**.
+
+---
+
+## 最困难的工程挑战与解决方案 / Hardest Challenge & How We Solved It
+
+### 中文：如何在流量突发与输出长度高度不确定下实现“低开销 + 不违约”的主动调度？
+- **最困难的点**：LMaaS 负载同时存在两重不确定性——宏观上的日周期+突发流量尖峰，以及微观上单个请求输出长度未知导致的 KV Cache 显存动态膨胀。一旦预测失准，主动扩缩容反而可能引发连锁冷启动与 TTFT 尾延迟雪崩；同时预测模块本身绝不能引入高昂延迟开销。
+- **解决过程**：
+  1. **两级解耦预测**：将粗粒度服务级 Token Density 在线预测（指导提前扩缩容）与细粒度请求级显存/算力需求估计（指导实例级路由）分层解耦，各司其职。
+  2. **轻量控制面 + 被动安全护栏**：将预测与决策控制面开销压缩至 **+0.23%**，并设计实时异常兜底护栏，当突发流量超出预测置信区间时平滑切换至被动应急扩容，最终实现 GPU 资源 `-49.38%` 与 TTFT 尾延迟 `-41.3%`。
+
+### English: Balancing Proactive Cost Savings Against Unpredictable Spikes & KV-Cache Growth
+- **Hardest Challenge**: LMaaS workloads combine bursty arrival rates with unpredictable per-request decode lengths that dynamically expand KV-cache memory. Forecast errors risk cascading cold starts and SLO violations, while heavy predictors add unacceptable routing latency.
+- **Solution**: Decoupled forecasting into a lightweight two-tier hierarchy (online service-level token-density forecasting for scaling + request-level demand estimation for routing) paired with a reactive safety guardrail for out-of-distribution spikes—achieving `-49.38%` GPU cost and `-41.3%` TTFT tail latency at only `+0.23%` overhead.

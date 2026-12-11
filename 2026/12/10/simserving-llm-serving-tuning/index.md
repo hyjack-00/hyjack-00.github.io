@@ -48,3 +48,18 @@ Guided by the observation that **serving control-plane code accounts for <10% of
 - **21.18× Faster Configuration Search**: Eliminates costly trial-and-error GPU benchmarking before production rollouts.
 - **3× Higher Fidelity & +10.2% Throughput**: Cuts throughput prediction error from **13.8% to 4.9%** and discovers production configurations achieving up to **+10.2% higher throughput**.
 - **Real-World Open-Source Ecosystem (`MindStudio-Modeling`)**: Active contributor to Ascend's `MindStudio-Modeling` (`msmodeling`) repository—integrating the closed-loop tuning pipeline with **vLLM, MindIE, and AISBench**, and evolving the optimizer from **PSO → TPE → Agent-driven tuning**.
+
+---
+
+## 最困难的工程挑战与解决方案 / Hardest Challenge & How We Solved It
+
+### 中文：如何在引擎周级重构下保持“零语义漂移”与高仿真保真度？
+- **最困难的点**：vLLM、MindIE 等推理引擎每周都在重构调度器、Continuous Batching、Chunked Prefill 与 KV Cache 显存块管理逻辑。如果重写模拟器，很快会与上游语义脱节；如果直接跑真实引擎，又绕不开昂贵的 GPU 算子执行与异步状态机耦合。
+- **解决过程**：
+  1. **精准量化切分边界**：通过 Profiling 证实 CPU 侧控制面管理代码仅占 `<10%` 执行时间，却完整决定了调度与显存语义。
+  2. **原生控制面 + 算子层 Hook 拦截**：在算子执行边界设计轻量级拦截器，让真实框架的调度器与 KV Cache 管理器在 CPU 侧原生运行，仅将高开销 GPU/NPU 计算替换为可插拔延迟估计器。
+  3. **解耦搜索与引擎适配层**：在 `msmodeling` 中抽象出统一的配置/指标接口，使调优算法（PSO → TPE → Agent）无需感知底层引擎差异即可对接 vLLM / MindIE / AISBench。
+
+### English: Preserving Zero Semantic Drift Across Weekly Engine Refactors
+- **Hardest Challenge**: Upstream engines (vLLM, MindIE) refactor scheduling, continuous batching, and KV-cache management weekly. Standalone simulators quickly drift, while native execution is bottlenecked by GPU compute and tightly coupled async state machines.
+- **Solution**: Proved via profiling that CPU control-plane logic accounts for `<10%` of runtime while defining exact system semantics; engineered a clean operator-level interception hook to run native schedulers/KV-cache managers on CPU with a pluggable GPU latency estimator, and decoupled optimizers (`PSO → TPE → Agent`) via a unified engine adapter.

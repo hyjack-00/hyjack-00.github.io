@@ -103,6 +103,24 @@
 <li><strong>3× Higher Fidelity &amp; +10.2% Throughput</strong>: Cuts throughput prediction error from <strong>13.8% to 4.9%</strong> and discovers production configurations achieving up to <strong>+10.2% higher throughput</strong>.</li>
 <li><strong>Real-World Open-Source Ecosystem (<code>MindStudio-Modeling</code>)</strong>: Active contributor to Ascend's <code>MindStudio-Modeling</code> (<code>msmodeling</code>) repository—integrating the closed-loop tuning pipeline with <strong>vLLM, MindIE, and AISBench</strong>, and evolving the optimizer from <strong>PSO → TPE → Agent-driven tuning</strong>.</li>
 </ul>
+<hr>
+<h2 id="最困难的工程挑战与解决方案--Hardest-Challenge--How-We-Solved-It">最困难的工程挑战与解决方案 / Hardest Challenge &amp; How We Solved It</h2>
+<h3 id="中文如何在引擎周级重构下保持零语义漂移与高仿真保真度">中文：如何在引擎周级重构下保持“零语义漂移”与高仿真保真度？</h3>
+<ul>
+<li><strong>最困难的点</strong>：vLLM、MindIE 等推理引擎每周都在重构调度器、Continuous Batching、Chunked Prefill 与 KV Cache 显存块管理逻辑。如果重写模拟器，很快会与上游语义脱节；如果直接跑真实引擎，又绕不开昂贵的 GPU 算子执行与异步状态机耦合。</li>
+<li><strong>解决过程</strong>：
+<ol>
+<li><strong>精准量化切分边界</strong>：通过 Profiling 证实 CPU 侧控制面管理代码仅占 <code>&lt;10%</code> 执行时间，却完整决定了调度与显存语义。</li>
+<li><strong>原生控制面 + 算子层 Hook 拦截</strong>：在算子执行边界设计轻量级拦截器，让真实框架的调度器与 KV Cache 管理器在 CPU 侧原生运行，仅将高开销 GPU/NPU 计算替换为可插拔延迟估计器。</li>
+<li><strong>解耦搜索与引擎适配层</strong>：在 <code>msmodeling</code> 中抽象出统一的配置/指标接口，使调优算法（PSO → TPE → Agent）无需感知底层引擎差异即可对接 vLLM / MindIE / AISBench。</li>
+</ol>
+</li>
+</ul>
+<h3 id="English-Preserving-Zero-Semantic-Drift-Across-Weekly-Engine-Refactors">English: Preserving Zero Semantic Drift Across Weekly Engine Refactors</h3>
+<ul>
+<li><strong>Hardest Challenge</strong>: Upstream engines (vLLM, MindIE) refactor scheduling, continuous batching, and KV-cache management weekly. Standalone simulators quickly drift, while native execution is bottlenecked by GPU compute and tightly coupled async state machines.</li>
+<li><strong>Solution</strong>: Proved via profiling that CPU control-plane logic accounts for <code>&lt;10%</code> of runtime while defining exact system semantics; engineered a clean operator-level interception hook to run native schedulers/KV-cache managers on CPU with a pluggable GPU latency estimator, and decoupled optimizers (<code>PSO → TPE → Agent</code>) via a unified engine adapter.</li>
+</ul>
                 </div>
             </article>
             <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-older" href="/2026/12/09/opraptor-cann-operator-testing/"><span>Older</span><strong>OpRaptor: Risk-Guided Agentic Testing for ML Operators (EuroSys 2027 Under Review)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>

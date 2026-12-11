@@ -97,6 +97,23 @@
 <ul>
 <li><strong>Lower CI GPU Cost &amp; Faster Triage</strong>: Shifts defect detection left to lightweight tiers while providing module-level fault localization for rapid engineering iteration.</li>
 </ul>
+<hr>
+<h2 id="最困难的工程挑战与解决方案--Hardest-Challenge--How-We-Solved-It">最困难的工程挑战与解决方案 / Hardest Challenge &amp; How We Solved It</h2>
+<h3 id="中文如何打破单体-LLM-推理引擎E2E-烧卡且无法定位根因的-CI-僵局">中文：如何打破单体 LLM 推理引擎“E2E 烧卡且无法定位根因”的 CI 僵局？</h3>
+<ul>
+<li><strong>最困难的点</strong>：现代 LLM 推理引擎将 Python 调度器、分布式通信与底层 CUDA/NPU 算子紧密耦合。每次 PR 都跑全量端到端测试不仅 GPU 算力成本极高，而且一旦失败，报错信息往往被淹没在异步流水线中，很难快速定位是调度、显存还是配置引发的回归。</li>
+<li><strong>解决过程</strong>：
+<ol>
+<li><strong>故障分布驱动的四层解耦</strong>：系统统计“引擎模块 × 观测结果”的故障分布，将验证左移拆解为静态源码推理（零 GPU）→ 模块单元测试 → 跨组件集成测试 → 按需 E2E 验证。</li>
+<li><strong>失败样本闭环回流</strong>：将高层集成/E2E 捕获的新型故障模式自动抽象沉淀为底层 Tier 1/2 的回归先验，持续降低 CI 算力开销并缩短研发 Debug 周期。</li>
+</ol>
+</li>
+</ul>
+<h3 id="English-Breaking-the-GPU-Expensive-Low-Localization-E2E-CI-Bottleneck">English: Breaking the GPU-Expensive, Low-Localization E2E CI Bottleneck</h3>
+<ul>
+<li><strong>Hardest Challenge</strong>: Monolithic LLM inference engines tightly couple schedulers, KV-cache managers, and distributed kernels—making full E2E CI runs GPU-prohibitive and poor at pinpointing which module caused an asynchronous failure.</li>
+<li><strong>Solution</strong>: Used empirical module-by-module failure distributions to shift validation left across 4 decoupled tiers (zero-GPU source reasoning → unit → integration → on-demand E2E), with a failure-feedback loop that distills E2E regressions into lightweight Tier 1/2 priors.</li>
+</ul>
                 </div>
             </article>
             <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/08/preserve-lmaas-hierarchical-prediction/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>PreServe: Intelligent Management for LMaaS via Hierarchical Prediction (ICSE 2026 Distinguished Paper)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/06/llmguard-multi-agent-fault-diagnosis/"><span>Older</span><strong>LLMGuard: Multi-Agent Fault Diagnosis for 10,000+ Accelerator LMaaS (DSN 2026)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>

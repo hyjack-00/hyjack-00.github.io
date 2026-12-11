@@ -99,6 +99,23 @@
 <li><strong>-41.3% TTFT Tail Latency</strong>: Dramatically improves P99 responsiveness under bursty workloads.</li>
 <li><strong>+0.23% Negligible Overhead &amp; Open-Source</strong>: Production-ready lightweight control plane, open-sourced at <a href="https://github.com/OpsPAI/PreServe" target="_blank" rel="noopener noreferrer" class="link"><code>OpsPAI/PreServe</code> <i class="fas fa-arrow-up-right-from-square fa-sm" aria-hidden="true"></i></a> and honored with the <strong>ICSE 2026 ACM SIGSOFT Distinguished Paper Award</strong>.</li>
 </ul>
+<hr>
+<h2 id="最困难的工程挑战与解决方案--Hardest-Challenge--How-We-Solved-It">最困难的工程挑战与解决方案 / Hardest Challenge &amp; How We Solved It</h2>
+<h3 id="中文如何在流量突发与输出长度高度不确定下实现低开销--不违约的主动调度">中文：如何在流量突发与输出长度高度不确定下实现“低开销 + 不违约”的主动调度？</h3>
+<ul>
+<li><strong>最困难的点</strong>：LMaaS 负载同时存在两重不确定性——宏观上的日周期+突发流量尖峰，以及微观上单个请求输出长度未知导致的 KV Cache 显存动态膨胀。一旦预测失准，主动扩缩容反而可能引发连锁冷启动与 TTFT 尾延迟雪崩；同时预测模块本身绝不能引入高昂延迟开销。</li>
+<li><strong>解决过程</strong>：
+<ol>
+<li><strong>两级解耦预测</strong>：将粗粒度服务级 Token Density 在线预测（指导提前扩缩容）与细粒度请求级显存/算力需求估计（指导实例级路由）分层解耦，各司其职。</li>
+<li><strong>轻量控制面 + 被动安全护栏</strong>：将预测与决策控制面开销压缩至 <strong>+0.23%</strong>，并设计实时异常兜底护栏，当突发流量超出预测置信区间时平滑切换至被动应急扩容，最终实现 GPU 资源 <code>-49.38%</code> 与 TTFT 尾延迟 <code>-41.3%</code>。</li>
+</ol>
+</li>
+</ul>
+<h3 id="English-Balancing-Proactive-Cost-Savings-Against-Unpredictable-Spikes--KV-Cache-Growth">English: Balancing Proactive Cost Savings Against Unpredictable Spikes &amp; KV-Cache Growth</h3>
+<ul>
+<li><strong>Hardest Challenge</strong>: LMaaS workloads combine bursty arrival rates with unpredictable per-request decode lengths that dynamically expand KV-cache memory. Forecast errors risk cascading cold starts and SLO violations, while heavy predictors add unacceptable routing latency.</li>
+<li><strong>Solution</strong>: Decoupled forecasting into a lightweight two-tier hierarchy (online service-level token-density forecasting for scaling + request-level demand estimation for routing) paired with a reactive safety guardrail for out-of-distribution spikes—achieving <code>-49.38%</code> GPU cost and <code>-41.3%</code> TTFT tail latency at only <code>+0.23%</code> overhead.</li>
+</ul>
                 </div>
             </article>
             <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/09/opraptor-cann-operator-testing/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>OpRaptor: Risk-Guided Agentic Testing for ML Operators (EuroSys 2027 Under Review)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/07/tiered-continuous-testing-llm-engines/"><span>Older</span><strong>Continuous Testing for LLM Inference Engines with Tiered Validation (MLSys 2027 Under Review)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>

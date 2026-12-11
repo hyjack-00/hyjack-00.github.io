@@ -41,3 +41,17 @@ In AI accelerator software stacks (NPU/GPU operator libraries), **numerical prec
 ### 3. Quantified Business Impact & Open-Source Adoption
 - **126 Issues Filed, 91 Fix PRs Merged**: As of Nov 2026, contributed **126 real precision defect reports** to the open-source **CANN** community, with **91 fix PRs merged** upstream.
 - **Internal Production Adoption**: Adopted at scale by internal QA/testing teams to continuously catch previously unknown operator precision bugs before release, hardening accelerator software reliability.
+
+---
+
+## 最困难的工程挑战与解决方案 / Hardest Challenge & How We Solved It
+
+### 中文：如何攻克“多条件叠加触发”与“跨后端浮点误报爆炸”？
+- **最困难的点**：一方面，实证发现 **67.7% 的真实算子精度缺陷需要多个边界条件同时叠加**（如非规整 Shape + Tiling 对齐 + FP16/BF16 混合精度），传统随机 Fuzzing 几乎无法命中；另一方面，CPU/GPU/NPU 硬件累加顺序与舍入行为天然存在微小差异，直接做差分比对会产生海量假阳性（误报），导致社区维护者无法采信。
+- **解决过程**：
+  1. **实证驱动的风险引导**：从 555 个真实 CANN 故障中提炼出 6 大类 / 31 个可复用触发模式库，结合算子源码特征由 Planner 动态倾斜测试预算至高风险分支。
+  2. **精度感知的差分 Oracle 校准**：针对 FP16/BF16/FP32 不同数据类型精细校准 `rtol/atol` 容差阈值并结合多后端交叉验证，彻底过滤良性浮点舍入噪声，最终向 CANN 社区提交 126 个高置信度 Issue 并获 91 个修复 PR 合入。
+
+### English: Overcoming Compound Multi-Trigger Blindness & Differential False Positives
+- **Hardest Challenge**: **67.7% of real operator precision bugs require compound multi-condition triggers** (non-aligned shapes + tiling boundaries + FP16/BF16), defeating random fuzzing; meanwhile, benign hardware rounding/accumulation differences across CPU/GPU/NPU cause severe false-positive explosions in naive differential testing.
+- **Solution**: Distilled a 6-category / 31-trigger defect taxonomy from 555 real CANN bugs to guide a source-aware risk Planner, and calibrated precision-aware `rtol/atol` multi-backend differential oracles to filter benign numerical noise—yielding 126 verified issues and 91 merged fix PRs.

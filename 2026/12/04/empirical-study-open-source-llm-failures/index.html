@@ -91,6 +91,23 @@
 <ul>
 <li>Provides actionable reliability blueprints for enterprise AI platform teams to harden self-hosted LLM pipelines and cut onboarding/debugging overhead.</li>
 </ul>
+<hr>
+<h2 id="最困难的工程挑战与解决方案--Hardest-Challenge--How-We-Solved-It">最困难的工程挑战与解决方案 / Hardest Challenge &amp; How We Solved It</h2>
+<h3 id="中文如何从海量杂乱的开源社区-Issue-中提炼出真正指导企业落地的可靠性规律">中文：如何从海量杂乱的开源社区 Issue 中提炼出真正指导企业落地的可靠性规律？</h3>
+<ul>
+<li><strong>最困难的点</strong>：DeepSeek、Llama、Qwen 生态的用户报告高度非结构化，混杂着环境配置失误、驱动版本冲突、Tokenizer 静默错误与框架 Bug，很容易流于表面统计而缺乏工程可操作性。</li>
+<li><strong>解决过程</strong>：
+<ol>
+<li><strong>多维度交叉核验分类体系</strong>：对 705 个真实故障建立严格的根因复核与多标签分类流程，清晰剥离“导致崩溃的基础设施/环境摩擦”与“不报错但结果异常的 Tokenizer/配置缺陷”。</li>
+<li><strong>阶段迁移对比分析</strong>：横向对比微调与推理阶段的故障分布迁移，沉淀出可直接用于企业私有化部署的 Preflight Check 清单与公开数据集。</li>
+</ol>
+</li>
+</ul>
+<h3 id="English-Separating-Systemic-Reliability-Patterns-from-Noisy-Open-Source-Issue-Trackers">English: Separating Systemic Reliability Patterns from Noisy Open-Source Issue Trackers</h3>
+<ul>
+<li><strong>Hardest Challenge</strong>: User-reported failures across DeepSeek, Llama, and Qwen are noisy and span drivers, serving frameworks, quantization, and tokenizers—making it difficult to separate systemic deployment barriers from isolated user errors.</li>
+<li><strong>Solution</strong>: Built a rigorous multi-annotator root-cause taxonomy across 705 verified failures, cleanly distinguishing crash-inducing infrastructure friction from silent tokenizer/config functional defects and mapping how reliability barriers shift between fine-tuning and inference.</li>
+</ul>
                 </div>
             </article>
             <nav class="article-navigation" aria-label="Blog post navigation"><a class="article-navigation-link article-navigation-newer" href="/2026/12/05/llmprism-blackbox-training-diagnosis/"><span>Newer</span><strong><i class="fas fa-arrow-left" aria-hidden="true"></i>LLMPrism: Black-Box Performance Diagnosis for Production LLM Training (DSN 2025 Industry)</strong></a><a class="article-navigation-link article-navigation-older" href="/2026/12/03/cloud-opsbench-star-cloud-rca/"><span>Older</span><strong>Cloud-OpsBench &amp; StaR: Reproducible Benchmarks &amp; Dynamic Causal RCA (KDD 2026 / TOS 2026)<i class="fas fa-arrow-right" aria-hidden="true"></i></strong></a></nav>

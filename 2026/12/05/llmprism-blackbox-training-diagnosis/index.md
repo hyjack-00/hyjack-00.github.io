@@ -41,3 +41,17 @@ LLMPrism delivers **black-box, zero-intrusion continuous performance diagnosis**
 
 ### 3. Quantified Business Impact
 - **<0.3% Reconstruction Error in Production**: Validated in live production training deployments with negligible overhead, enabling multi-tenant platform operators to protect cluster MFU without touching user code.
+
+---
+
+## 最困难的工程挑战与解决方案 / Hardest Challenge & How We Solved It
+
+### 中文：如何在“零代码侵入”的黑箱约束下精准重建 3D 并行训练时间线？
+- **最困难的点**：多租户云训练平台出于隐私与框架多样性限制，严禁修改客户训练脚本插入 Profiler。仅靠底层混杂的网络流量包，要在没有任何任务元数据的情况下区分不同租户任务、识别 DP/TP/PP 并行策略并重建毫秒级执行时间线，是一个典型的病态逆问题。
+- **解决过程**：
+  1. **通信原语流量指纹建模**：深入挖掘分布式训练集合通信（AllReduce / AllGather）与流水线点对点通信（P2P Send/Recv）的周期性、拓扑对称性与包大小特征，实现无侵入的任务与 3D 并行策略自动识别。
+  2. **轻量级时间线对齐重建**：基于网络流起止边界精准反推计算与通信重叠区间，在真实生产多租户训练平台上实现 **<0.3%** 的时间线重建误差。
+
+### English: Reconstructing 3D-Parallel Training Timelines Purely from Black-Box Network Flows
+- **Hardest Challenge**: Multi-tenant cloud platforms cannot instrument customer training code for privacy and heterogeneity reasons. Inferring job boundaries, DP/TP/PP strategies, and fine-grained execution timelines purely from multiplexed network traffic is an ill-posed inverse problem.
+- **Solution**: Exploited deterministic collective-communication (AllReduce) and pipeline P2P traffic signatures to automatically identify jobs and 3D parallelism topologies from network telemetry, reconstructing execution timelines within **`<0.3%` error** in production with zero code intrusion.

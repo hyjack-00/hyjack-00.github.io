@@ -40,3 +40,17 @@ Through a systematic empirical study of **705 real user-reported failures** acro
 
 ### 3. Enterprise Value
 - Provides actionable reliability blueprints for enterprise AI platform teams to harden self-hosted LLM pipelines and cut onboarding/debugging overhead.
+
+---
+
+## 最困难的工程挑战与解决方案 / Hardest Challenge & How We Solved It
+
+### 中文：如何从海量杂乱的开源社区 Issue 中提炼出真正指导企业落地的可靠性规律？
+- **最困难的点**：DeepSeek、Llama、Qwen 生态的用户报告高度非结构化，混杂着环境配置失误、驱动版本冲突、Tokenizer 静默错误与框架 Bug，很容易流于表面统计而缺乏工程可操作性。
+- **解决过程**：
+  1. **多维度交叉核验分类体系**：对 705 个真实故障建立严格的根因复核与多标签分类流程，清晰剥离“导致崩溃的基础设施/环境摩擦”与“不报错但结果异常的 Tokenizer/配置缺陷”。
+  2. **阶段迁移对比分析**：横向对比微调与推理阶段的故障分布迁移，沉淀出可直接用于企业私有化部署的 Preflight Check 清单与公开数据集。
+
+### English: Separating Systemic Reliability Patterns from Noisy Open-Source Issue Trackers
+- **Hardest Challenge**: User-reported failures across DeepSeek, Llama, and Qwen are noisy and span drivers, serving frameworks, quantization, and tokenizers—making it difficult to separate systemic deployment barriers from isolated user errors.
+- **Solution**: Built a rigorous multi-annotator root-cause taxonomy across 705 verified failures, cleanly distinguishing crash-inducing infrastructure friction from silent tokenizer/config functional defects and mapping how reliability barriers shift between fine-tuning and inference.
