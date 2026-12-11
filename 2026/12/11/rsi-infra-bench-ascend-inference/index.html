@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Hardware-isolated Ascend 910B3 inference benchmark extension with frozen verifiers: 25.8x B=1 &amp; 14.55x B=8 decode speedup on Qwen3-8B, 2.70x throughput gain on vLLM-Ascend across 118 verified runs.">
+    <meta name="description" content="Hardware-isolated Ascend 910B3 inference benchmark with frozen verifiers (118 runs: 66 PASS / 52 FAIL): 25.8x B=1 &amp; 14.6x B=8 via Super-NPUGraph speculative decoding, 2.7x on vLLM-Ascend.">
     <title>RSI-Infra Bench: Ascend 910B3 Inference Optimization Extension - Yujie Huang</title>
     <link rel="icon" href="/assets/avatar.jpg" type="image/jpeg">
     <link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
@@ -58,51 +58,48 @@
                 <div class="article-body"><!-- Generated from the co-located index.md file. -->
 <blockquote>
 <p><strong>Hardware / Stack</strong>: Ascend 910B3 (64GB HBM) + Kunpeng-920 Host · PyTorch-NPU &amp; vLLM-Ascend v0.30.0<br>
-<strong>Scale</strong>: 2 Isolated Inference Tasks · <strong>118 Verified Runs</strong> · <strong>4h 11m</strong> Real NPU Optimization · Frozen Verifier</p>
+<strong>Scale</strong>: 2 Isolated Inference Tasks · <strong>118 Runs (66 PASS / 52 FAIL)</strong> · <strong>4h 11m</strong> Real NPU Optimization · Frozen Verifier</p>
 </blockquote>
 <hr>
 <h2 id="中文介绍昇腾推理栈标准化评测基准与极限性能调优">中文介绍：昇腾推理栈标准化评测基准与极限性能调优</h2>
 <h3 id="1-场景背景与生态空白Scenario--Gap">1. 场景背景与生态空白（Scenario &amp; Gap）</h3>
-<p>当前面向自主编程 Agent 的基础设施优化基准（如 RSI-Infra Bench）在昇腾生态的已有 8 个迁移任务全部为训练或后训练负载，而社区相关推理基准（如 <code>ml-rsi-inference-bench</code>）仅面向 CUDA GPU。<strong>昇腾 910B3 推理栈</strong>（涵盖 Kunpeng-920 Host 调度下发、ACLGraph 图捕获、FRACTAL_NZ 数据排布、FIA 融合注意力与 vLLM-Ascend 显存池管理）缺乏隔离、防作弊的标准化推理评测题目。</p>
+<p>当前面向自主编程 Agent 的基础设施优化基准（如 RSI-Infra Bench）在昇腾生态的已有 8 个迁移任务全部为训练或后训练负载，而社区相关推理基准（如 <code>ml-rsi-inference-bench</code>）仅面向 CUDA GPU。<strong>昇腾 910B3 推理栈</strong>（涵盖 Kunpeng-920 Host 调度下发、ACLGraph 图捕获、Super-NPUGraph 投机解码融合、FRACTAL_NZ 数据排布、FIA 融合注意力与 vLLM-Ascend 显存池调优）缺乏隔离、防作弊的标准化推理评测题目。</p>
 <h3 id="2-双推理题目设计与实测结果Tasks--Verified-Speedups">2. 双推理题目设计与实测结果（Tasks &amp; Verified Speedups）</h3>
-<p>基于 Harbor/Docker 硬件设备隔离（独立挂载 <code>/dev/davinci0</code> 与 <code>/dev/davinci3</code>）和<strong>冻结验证器（Frozen Verifier，防止 Reward Hacking）</strong>，构建并实测验证了两类代表性推理任务：</p>
+<p>基于 Docker 单卡设备隔离与<strong>只读冻结验证器（Frozen Verifier，采用 BF16 容差 + 贪婪探针门禁防 Reward Hacking）</strong>，构建并实测验证了两类代表性推理任务（共 118 次实验，<strong>66 次 PASS / 52 次 FAIL</strong>，失败用例有效拦截了图捕获异常与全层 FRACTAL_NZ 精度劣化，所有汇报最优配置均 PASS）：</p>
 <ul>
-<li><strong>Task 1 · PyTorch-NPU 自回归解码优化（<code>Qwen3-8B BF16</code>，41 次验证实验）</strong>：
+<li><strong>Task 1 · PyTorch-NPU 自回归解码优化（<code>Qwen3-8B BF16</code>，Baseline: HF Transformers Eager，41 次实验 / 36 PASS）</strong>：
 <ul>
 <li><code>B=1</code> 解码吞吐：<strong>5.84 → 150.6 tok/s（25.8× 加速，PASS）</strong></li>
-<li><code>B=8</code> 批处理吞吐：<strong>46.44 → 676.1 tok/s（14.55× 加速，PASS）</strong></li>
+<li><code>B=8</code> 批处理吞吐：<strong>46.44 → 676.1 tok/s（14.6× 加速，PASS）</strong></li>
+<li><em>关键技术路径</em>：先通过 ACLGraph + FIA 消除 Kunpeng-920 Host 下发瓶颈（<code>5.84 → 58.07 tok/s</code>，逼近单步 HBM 带宽墙），再通过<strong>无损贪婪投机解码（<code>Qwen3-0.6B</code> Draft + <code>Qwen3-8B</code> Verify 融合进单个 260 层 Super-NPUGraph）</strong> + Prefill NPUGraph + 选择性 MLP <code>FRACTAL_NZ</code> 突破单步 HBM 带宽上限。</li>
 </ul>
 </li>
-<li><strong>Task 2 · vLLM-Ascend 在线服务吞吐优化（<code>v0.30.0</code>，64-prompt 负载 + 8 Greedy Probes，77 次验证实验）</strong>：
+<li><strong>Task 2 · vLLM-Ascend 在线服务吞吐优化（<code>v0.30.0</code>，Baseline: <code>enforce_eager=True</code>，77 次实验 / 30 PASS）</strong>：
 <ul>
-<li>输出吞吐：<strong>264.6 → 713.8 tok/s（2.70× 加速，PASS）</strong></li>
+<li>输出吞吐（64-prompt 负载 + 8 Greedy Probes）：<strong>264.6 → 713.8 tok/s（2.7× 加速，PASS）</strong></li>
+<li><em>关键技术路径与权衡</em>：开启 ACLGraph (<code>FULL_DECODE_ONLY</code> + <code>npugraph_ex</code>) + <code>async_scheduling</code> + <code>weight_nz_mode=1</code> + CPU 绑核达 <code>383.0 tok/s</code> (<code>1.45×</code>)；进一步将 <code>gpu_memory_utilization</code> 从 <code>0.92</code> 调至 <code>0.45</code> 紧凑显存池实现 <code>713.8 tok/s</code>（适用于当前 64-prompt 工作集，更高并发/长上下文场景需权衡 KV 抢占风险）。</li>
 </ul>
 </li>
 </ul>
 <h3 id="3-最困难的工程挑战与解决方案">3. 最困难的工程挑战与解决方案</h3>
 <ul>
-<li><strong>最困难的点</strong>：在昇腾 910B3 异构架构下，PyTorch-NPU 侧的瓶颈高度隐蔽——Kunpeng-920 Host 侧 Python/C++ 算子下发开销常成为比 NPU 计算更早撞墙的瓶颈；同时在自动化 Agent 长周期迭代优化中，极易出现通过放宽精度或篡改评测逻辑“刷分”的 Reward Hacking 风险。</li>
+<li><strong>最困难的点</strong>：一方面，910B3 上单步 BF16 解码受限于 ~16GB 权重的 HBM 带宽上限（约 13.7 ms/tok），纯算子/图优化很快撞墙；另一方面，在多小时自动化优化中，放宽图捕获或全层 <code>FRACTAL_NZ</code> 极易引发静默数值偏移（如探针匹配率跌至 <code>0.024</code> 或 logit 偏差达 <code>0.375</code>）。</li>
 <li><strong>解决过程</strong>：
 <ol>
-<li><strong>严格设备隔离 + 冻结验证器</strong>：为每个任务设计独立的 Docker 容器、单卡 NPU 挂载以及只读冻结的 <code>verify.py</code> + <code>ref_outputs.json</code>（含 Greedy Probes 逐 Token 正确性核对），确保所有加速比均在严格数值等价下取得。</li>
-<li><strong>全栈推理优化</strong>：围绕 Host 下发瓶颈、ACLGraph 图执行、FRACTAL_NZ 内存布局、FIA 融合注意力与 vLLM-Ascend 显存池配置完成 118 次端到端实测验证，验证了题目的高优化上限与可复现性。</li>
+<li><strong>严格设备隔离 + BF16 容差冻结验证器</strong>：为每个任务设计独立单卡 Docker 容器与只读 <code>verify.py</code>（<code>mean_top32_logit_diff &lt;= 0.08</code>、<code>mean_probe_token_match &gt;= 0.95</code>），在 118 次运行中精准拦截 52 次失效/精度劣化配置。</li>
+<li><strong>突破 HBM 带宽墙的全栈协同</strong>：将投机解码与 260 层 Super-NPUGraph 融合，结合选择性 MLP <code>FRACTAL_NZ</code> 与 vLLM-Ascend 调度/显存池协同调优，在通过全部门禁的前提下实现最高 <code>25.8×</code> 加速。</li>
 </ol>
 </li>
 </ul>
 <hr>
 <h2 id="English-Overview-Ascend-910B3-Inference-Extension-for-RSI-Infra-Bench">English Overview: Ascend 910B3 Inference Extension for RSI-Infra Bench</h2>
 <h3 id="1-Scenario--Benchmark-Gap">1. Scenario &amp; Benchmark Gap</h3>
-<p>Existing Ascend tasks in RSI-Infra Bench focused exclusively on training and post-training workloads, while inference-focused benchmarks (e.g., <code>ml-rsi-inference-bench</code>) targeted CUDA GPUs only. There was no standardized, hardware-isolated benchmark for the <strong>Ascend 910B3 inference stack</strong> (Kunpeng-920 host dispatch, ACLGraph, FRACTAL_NZ layout, FIA fused attention, and vLLM-Ascend memory-pool tuning).</p>
-<h3 id="2-Benchmark-Tasks--Verified-Speedups-118-Runs-4h-11m-NPU-Time">2. Benchmark Tasks &amp; Verified Speedups (118 Runs, 4h 11m NPU Time)</h3>
-<p>Engineered two Docker-isolated tasks backed by <strong>Frozen Verifiers</strong> (<code>verify.py</code> + <code>ref_outputs.json</code> / Greedy Probes) to prevent reward hacking:</p>
+<p>Existing Ascend tasks in RSI-Infra Bench focused exclusively on training and post-training workloads, while inference-focused benchmarks targeted CUDA GPUs only. There was no standardized, hardware-isolated benchmark for the <strong>Ascend 910B3 inference stack</strong> (Kunpeng-920 host dispatch, ACLGraph, Super-NPUGraph speculative decoding, FRACTAL_NZ, FIA fused attention, and vLLM-Ascend serving).</p>
+<h3 id="2-Benchmark-Tasks--Verified-Speedups-118-Runs-66-PASS--52-FAIL-4h-11m-NPU-Time">2. Benchmark Tasks &amp; Verified Speedups (118 Runs: 66 PASS / 52 FAIL, 4h 11m NPU Time)</h3>
+<p>Engineered two Docker-isolated tasks backed by <strong>read-only Frozen Verifiers</strong> (BF16 logit-tolerance + greedy probe gates) to prevent reward hacking—52 failed runs actively caught silent numerical corruption, while all reported best configs pass:</p>
 <ul>
-<li><strong>Task 1 (<code>task1-qwen3-8b-decode-npu</code>, Qwen3-8B BF16, 41 runs)</strong>: <code>B=1</code> decode throughput <strong>5.84 → 150.6 tok/s (<code>25.8×</code>)</strong>; <code>B=8</code> batch throughput <strong>46.44 → 676.1 tok/s (<code>14.55×</code>)</strong>.</li>
-<li><strong>Task 2 (<code>task2-vllm-ascend-serving</code>, vLLM-Ascend v0.30.0, 77 runs)</strong>: Output throughput <strong>264.6 → 713.8 tok/s (<code>2.70×</code>)</strong> under 64-prompt serving workload + 8 greedy correctness probes.</li>
-</ul>
-<h3 id="3-Hardest-Challenge--Solution">3. Hardest Challenge &amp; Solution</h3>
-<ul>
-<li><strong>Hardest Challenge</strong>: Identifying and eliminating Kunpeng-920 host-dispatch bottlenecks on Ascend 910B3 while guaranteeing zero reward hacking across multi-hour autonomous optimization loops.</li>
-<li><strong>Solution</strong>: Enforced strict per-NPU Docker isolation and read-only frozen verifiers with exact output/probe checks, then validated full-stack optimizations across ACLGraph, FRACTAL_NZ, FIA fused attention, and vLLM-Ascend memory-pool configurations over 118 verified runs.</li>
+<li><strong>Task 1 (<code>task1-qwen3-8b-decode-npu</code>, Qwen3-8B BF16 vs. HF Eager baseline, 41 runs / 36 PASS)</strong>: <code>B=1</code> <strong>5.84 → 150.6 tok/s (<code>25.8×</code>)</strong>; <code>B=8</code> <strong>46.44 → 676.1 tok/s (<code>14.6×</code>)</strong>—achieved via ACLGraph+FIA (<code>58.07 tok/s</code>) followed by <strong>lossless greedy speculative decoding (<code>Qwen3-0.6B</code> draft + <code>Qwen3-8B</code> verify fused into a 260-layer Super-NPUGraph)</strong> and selective MLP <code>FRACTAL_NZ</code>.</li>
+<li><strong>Task 2 (<code>task2-vllm-ascend-serving</code>, vLLM-Ascend v0.30.0 vs. <code>enforce_eager=True</code>, 77 runs / 30 PASS)</strong>: Output throughput <strong>264.6 → 713.8 tok/s (<code>2.7×</code>)</strong> via ACLGraph + <code>async_scheduling</code> + <code>weight_nz_mode=1</code> (<code>1.45×</code>) and compact KV-pool tuning (<code>gpu_memory_utilization=0.45</code> for the 64-prompt working set, with explicit concurrency/preemption trade-off).</li>
 </ul>
                 </div>
             </article>

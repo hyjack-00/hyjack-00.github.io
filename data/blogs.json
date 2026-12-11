@@ -3,7 +3,7 @@
     {
       "date": "2026-12-11",
       "title": "RSI-Infra Bench: Ascend 910B3 Inference Optimization Extension",
-      "excerpt": "Hardware-isolated Ascend 910B3 inference benchmark extension with frozen verifiers: 25.8x B=1 & 14.55x B=8 decode speedup on Qwen3-8B, 2.70x throughput gain on vLLM-Ascend across 118 verified runs.",
+      "excerpt": "Hardware-isolated Ascend 910B3 inference benchmark with frozen verifiers (118 runs: 66 PASS / 52 FAIL): 25.8x B=1 & 14.6x B=8 via Super-NPUGraph speculative decoding, 2.7x on vLLM-Ascend.",
       "category": "Research",
       "url": "/2026/12/11/rsi-infra-bench-ascend-inference/"
     },
